@@ -1,0 +1,198 @@
+1
+00:00:00,012 --> 00:00:05,833
+There are many schemes more precise
+than Euler's schemes.
+
+2
+00:00:05,833 --> 00:00:10,133
+Schemes of order 2,3,4 and so on,
+
+3
+00:00:10,133 --> 00:00:14,930
+there are books dedicated
+to the study of such schemes,
+
+4
+00:00:14,930 --> 00:00:19,915
+I will only give one here, 
+the Crank-NIcolson's scheme.
+
+5
+00:00:19,915 --> 00:00:25,879
+In Euler's schemes
+
+6
+00:00:25,879 --> 00:00:31,166
+we have the term (u_(n+1)-u_n)/h
+
+7
+00:00:31,166 --> 00:00:36,979
+-so the approximation of the derivative
+
+8
+00:00:36,979 --> 00:00:44,847
+equals f(u_n,tn).
+
+9
+00:00:44,847 --> 00:00:53,519
+or
+
+10
+00:00:53,519 --> 00:01:00,832
+qui s'écrit <i>(u^(n+1) - u^n)/h</i>
+
+11
+00:01:00,832 --> 00:01:08,899
+f(u_(n+1),t(n+1)),
+
+12
+00:01:08,899 --> 00:01:14,485
+and so if we average
+both schemes we get
+
+13
+00:01:14,485 --> 00:01:21,181
+(u_(n+1)-u_n)/h
+
+14
+00:01:21,181 --> 00:01:24,789
+=1/2*[f(u_n,tn)
+
+15
+00:01:24,789 --> 00:01:31,231
++f(u_(n+1),t(n+1))].
+
+16
+00:01:31,231 --> 00:01:37,223
+This is nothing but Crank-NIcolson's scheme.
+
+17
+00:01:37,223 --> 00:01:43,702
+This scheme is of order 2 in h, 
+in the sense that
+
+18
+00:01:43,702 --> 00:01:50,232
+si on refait l'expérience précédente,
+
+19
+00:01:50,232 --> 00:01:55,606
+if we approach u at 
+some final time T=t_N,
+
+20
+00:01:55,606 --> 00:02:00,585
+we note u_N this approximation,
+
+21
+00:02:00,585 --> 00:02:07,705
+then the approximation
+at the final time is in O(h²),
+
+22
+00:02:07,705 --> 00:02:15,287
+the error at final time is in O(h²)
+which means that if h is divided by 2
+
+23
+00:02:15,287 --> 00:02:20,621
+and the number of time step is
+multiplicated by 2,
+
+24
+00:02:20,621 --> 00:02:29,598
+the error at the same final time,
+
+25
+00:02:29,598 --> 00:02:36,793
+the error u(t_N)-u_N
+
+26
+00:02:36,793 --> 00:02:46,018
+is divided this time by 4.
+
+27
+00:02:46,018 --> 00:02:54,284
+Let's study the stability of this scheme, 
+still on the differential equation
+
+28
+00:02:54,284 --> 00:03:02,015
+u'=-βu  where  β is nonnegative.
+
+29
+00:03:02,015 --> 00:03:09,274
+Crank-Nicolson's scheme is 
+written in this case : 
+
+30
+00:03:09,274 --> 00:03:13,717
+(u_(n+1) - u_n)/h
+
+31
+00:03:13,717 --> 00:03:20,884
+=1/2(-βu_n
+
+32
+00:03:20,884 --> 00:03:28,510
+-βu_(n+1)).
+
+33
+00:03:28,510 --> 00:03:34,572
+So I can write the scheme as following:
+
+34
+00:03:34,572 --> 00:03:41,619
+I have u_(n+1)=u_n
+
+35
+00:03:41,619 --> 00:03:45,511
+times 1-βh/2
+
+36
+00:03:45,511 --> 00:03:51,633
+divided by 1+ βh/2.
+
+37
+00:03:51,633 --> 00:03:57,322
+So by induction, u_(n+1)
+
+38
+00:03:57,322 --> 00:04:03,771
+is equal to the initial value, u_0
+
+39
+00:04:03,771 --> 00:04:10,562
+times the progression, here
+(1-βh/2)/(1 + βh/2)^(n+1)
+
+40
+00:04:10,562 --> 00:04:15,235
+élevé à la puissance <i>(n+1)</i>
+
+41
+00:04:15,235 --> 00:04:19,553
+and u_(n+1) tends to 0
+when n goes to the infinity,
+
+42
+00:04:19,553 --> 00:04:25,566
+if and only if the common ratio
+is strictly less than 1 in absolute value.
+
+43
+00:04:25,566 --> 00:04:31,337
+(stricly less than 1).
+
+44
+00:04:31,337 --> 00:04:36,380
+So it suffices to study the function
+(1-x)/(1+x)
+
+45
+00:04:36,380 --> 00:04:41,318
+for positive x,
+
+46
+00:04:41,318 --> 00:04:42,209
+when x=0 this function equals 1,

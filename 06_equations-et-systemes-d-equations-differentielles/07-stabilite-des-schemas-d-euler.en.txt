@@ -1,0 +1,35 @@
+I will now discuss the stability 
+of Euler's schemes when solving the following differential equation: On se donne un β positif, 
+et on considère l'équation différentielle u'(t)=-β*u(t) for β nonnegative and with an initial value u(0)=u0. The unique solution
+is given by u(t)=u0*exp(-βt) and so I can plot the solution, here is t, start from u0, here is u0*exp(-βt). Note that the limit
+when t goes to the infinity of u(t) is 0. I will require about the numerical scheme iss the 
+following: given a numerical scheme that allows to compute
+approximations u_0, u_1, u_2, ..., u_n and from u_n, compute u_(n+1) where u_(n+1) is an approximation of u 
+at the time t(n+1), I would like to reproduce this property
+from a numerical standpoint. I require the following : Definition: the 
+method is stable, there are several definitions of 
+stability, this is one the simplest, the method is stable if the limit
+when n goes to the infinity of u_n is 0. For instance, here are approximations, here u1, u 2, etc ... and I want these approximations to
+go to 0 when n goes to the infinity. Let's now consider Euler's 
+forward method for this differential equation:
+(u_(n+1)-u_n)/h h is the time step, tn=n*h, equals -β*u_n, that is to say 
+u_(n+1)=(1-βh)*u_n so it is a geometric sequence
+of progression (1-βh), so u_(n+1)=(-βh)^(n+1)*u_0, which goes to 0 when 
+n goes to the infinity if and only if the progression (1-βh) in absolute value
+is less than 1, In other words if and only if
+-1<1-βh<1, β and h being nonnegative, 
+1-βh is always less than 1 but the other inequality yields βh is less than 2, so h is less than 2/β. So Euler's
+forward scheme is stable when h is less than or equal to 2/β. What happens when it's not the case? If I take h, 
+greater than 2/β, u_n goes to the infinity when n goes to the infinity, which is not a desired property since the exact solution u
+converges to 0. This stability condition is a drawback, because if β is large, then 
+the time step h must be small, so if I want to make a simulation, for example to forecast the weather 
+for 24hour, I will have to use small time steps, 
+which is not desirable. Let's now go to Euler's
+backward method. Euler's backward scheme on this
+differential equation reduces to (u_(n+1)-u_n)/h=-βu_(n+1) so u_(n+1)=u_n/(1+βh). Again, we have a geometric sequence, 
+with progression 1/(1+βh), by induction, u_(n+1)=u_0*(1/(1+βh))^(n+1) and this quantity goes to 0
+when n goes to the infinity if and only if the progression
+is less than 1, 1/(1+βh) β and h being nonnegative, cette quantité-là est positive -je peux enlever la valeur absolue- which is always the case, for all nonnegative h, 1/(1+βh) is less than 1. It suffices to study the function 1/(1+x) with x nonnegative. So this backward Euler's scheme is stable for any poistive h, we say it is
+unconditionally stable. which means it is stable
+without condition on h, unlike Euler's forward method, stable if h is less than or
+equal to 2/β.

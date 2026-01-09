@@ -1,0 +1,39 @@
+The choice of the quadrature 
+nodes and weights is guided by the following theorem, theorem 3.1 of the book. I recall the data: we have a quadrature rule that is M a positive integer,
+for example 1,2,3,4 or 5, quadrature nodes named t_1,
+t_2 up to t_M, quadrature weights called omega_1,
+omega_2 up to omega_M, so I have quadrature rule
+J(g) which is the sum over j from 1 to M of the weights omega_j times g( t_j). This formula is here to
+numerically approximate the integral between 
+-1 and 1 of a function g( t ) dt, for g( t ) a continuous function
+defined on the interval [-1,1]. Next, once I have specified this
+quadrature formula, this comes down to using a formula
+to approximate numerically the integral between a and b of f(x) dx. I denoted
+this formula L_h (f), and by using these
+nodes and weights I obtain a quadrature rule
+which can be written this way: h over 2 times the sum over
+all the sub-intervals [x_i, x_1+1] which comes down to 
+the sum for i from 0 to N-1 then you have the sum
+for j from 1 to M of the quadrature nodes times
+their weights, the weights omega_j, and the function f
+must be evaluated in the points (x_i + h (t_j + 1) / 2. That is the numerical approximation of the integral between
+a and b of f(x) dx. This is the problem statement. The assumptions
+are the following. Assumptions. There are two for this theorem. The first is the exactness of the quadrature formula, written J(g),
+that is the sum of omega_j times g( t_j ) for polynomials of degree r. de degré <i>r</i>, Here r is any positive integer, This means that for any polynomial of degree r, remember that I denoted, in chapter 1,
+P_r the vector space of polynomials
+of degree smaller or equal to r, let p be a polynomial of degree
+smaller or equal to r, I can calculate the integral
+on the interval [-1,1] of p(t) dt, I can compare it with J(p)
+which by definition is the sum over j from 1 to M of the
+weights omega_j times p( t_j ), and I assume these
+two quantities, the integral and the approximation
+of the integral are equal. Thus, I assume that the quadrature
+rule is exact for all polynomials of degree
+small or equal to r. Next, the assumption is on the
+function f. I recall that my goal is to numerically approximate
+the integral between a and b of f(x) dx. The assumption on f is
+that it is (r + 1) times continuously differentiable, where r is the polynomial degree here. So f is (r + 1) times differentiable
+on the interval [a,b]. The conclusion is the following. Conclusion. For each function f (r + 1)
+times continuously differentiable on the interval [a,b], there exists a positive constant C
+such that for all h, h being the parameter tending to 0, that is the distance between
+two consecutive points x_i and x_i+1 which is assumed to be constant, so for all h positive,

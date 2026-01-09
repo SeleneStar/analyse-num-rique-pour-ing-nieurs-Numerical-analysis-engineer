@@ -1,0 +1,288 @@
+1
+00:00:00,012 --> 00:00:04,980
+Let's now explain what happens
+for the central finite difference formula
+
+2
+00:00:04,980 --> 00:00:09,978
+Unlike the forward and backward
+finite difference formula,
+
+3
+00:00:09,978 --> 00:00:15,154
+the error between f'(x0) and the
+central finite difference formula
+
+4
+00:00:15,154 --> 00:00:20,797
+isn't of order 1 
+but order 2 in h.
+
+5
+00:00:20,797 --> 00:00:28,275
+Let's precise this.
+
+6
+00:00:28,275 --> 00:00:37,041
+Let f a function from ℝ to ℝ,
+
+7
+00:00:37,041 --> 00:00:44,817
+now three times 
+continuously differentiable,
+
+8
+00:00:44,817 --> 00:00:53,691
+let x0 in ℝ and let h 
+be a positive number.
+
+9
+00:00:53,691 --> 00:01:02,634
+Now the Taylor exapansion is 
+the following.
+
+10
+00:01:02,634 --> 00:01:09,339
+Take f(x0+h/2)
+
+11
+00:01:09,339 --> 00:01:16,317
+it is f(x0) plus the increment, 
+h/2 times f'(x0)
+
+12
+00:01:16,317 --> 00:01:22,534
+plus the square of the increment, 
+h²/4 divided by factorial 2, so 2
+
+13
+00:01:22,534 --> 00:01:32,146
+times f''(x0) plus our last term
+in the Taylor exapansion,
+
+14
+00:01:32,146 --> 00:01:44,367
+the cube of the increment, 
+h³/8, divided by factorial 3
+
+15
+00:01:44,367 --> 00:01:57,061
+so 2*3=6, times the third 
+derivative at some point ξ,
+
+16
+00:01:57,061 --> 00:02:05,089
+ξ being a point between 
+x0 and x0+h/2.
+
+17
+00:02:05,209 --> 00:02:12,208
+We do the same for f(x0-h/2):
+
+18
+00:02:12,329 --> 00:02:19,995
+f(x0)-(h/2)*f'(x0)+*(h²/(4*2))*f''(x0)-...
+
+19
+00:02:20,125 --> 00:02:32,120
+... (h³/(8*6))*f'''(η) for some
+point η,
+
+20
+00:02:32,120 --> 00:02:41,211
+η between x0-h/2 and x0.
+
+21
+00:02:41,367 --> 00:02:49,277
+Take the difference between 
+those two lines
+
+22
+00:02:49,418 --> 00:03:00,316
+since that's what we 
+have in the formula,
+
+23
+00:03:00,497 --> 00:03:12,290
+so the difference, f(x0+h/2)-f(x0-h/2)
+
+24
+00:03:12,482 --> 00:03:21,109
+then the summands in f(x0) cancel
+each other, and we're left with
+
+25
+00:03:21,247 --> 00:03:28,660
+h*f'(x0).
+
+26
+00:03:28,795 --> 00:03:36,410
+The summands in h² cancel each other
+again, that's why we get a higher order
+
+27
+00:03:36,544 --> 00:03:42,247
+and we're left with 
++h³/(8x6) (f'''(ξ)+f'''(η)).
+
+28
+00:03:42,364 --> 00:03:48,112
+Now I claim that the 
+following theorem is true,
+
+29
+00:03:48,112 --> 00:03:55,354
+it is the Theorem 2.3 
+in the book.
+
+30
+00:03:55,354 --> 00:04:04,429
+For all function f 3 times 
+continuously differentiable,
+
+31
+00:04:04,429 --> 00:04:12,659
+since we went 
+until the 3rd derivatives,
+
+32
+00:04:12,794 --> 00:04:20,035
+for all x0 in ℝ there is a positive C
+such that for all positive h
+
+33
+00:04:20,172 --> 00:04:27,536
+less than or equal to 1, 
+we have the error between
+
+34
+00:04:27,662 --> 00:04:34,766
+f'(x0) and its approximation by a 
+central finite difference formula
+
+35
+00:04:34,887 --> 00:04:41,262
+f(x0+h/2) - f(x0-h/2) over h,
+
+36
+00:04:41,378 --> 00:04:46,393
+this error is now less than 
+or equal to C*h².
+
+37
+00:04:46,491 --> 00:04:52,360
+Same remark as before, 
+C can depend on f and x0
+
+38
+00:04:52,460 --> 00:04:58,363
+because in our sentence C comes
+after "for all f", "for all x0"
+
+39
+00:04:58,463 --> 00:05:04,324
+but C cannot depend on 
+h because it appears 
+
+40
+00:05:04,324 --> 00:05:10,390
+before "for all positive h less than 
+or equal to 1".
+
+41
+00:05:10,390 --> 00:05:15,741
+So C can depend on f
+and x0 but not h.
+
+42
+00:05:15,845 --> 00:05:22,813
+So the numerical interpretation is 
+as follows : take f and x0
+
+43
+00:05:22,932 --> 00:05:30,594
+and take a look at the error
+when h varies
+
+44
+00:05:30,742 --> 00:05:39,472
+the error, this quantity here, 
+can be computed,
+
+45
+00:05:39,617 --> 00:05:46,312
+so if we know f'(x0), we compute 
+this quantity here and make the difference.
+
+46
+00:05:46,441 --> 00:05:53,143
+This error is divided by 2²=4
+
+47
+00:05:53,264 --> 00:06:00,345
+every time h is divided by 2
+
+48
+00:06:00,470 --> 00:06:06,893
+or, if we divide h by 10
+
+49
+00:06:07,012 --> 00:06:13,538
+the error is divided by 10²=100.
+
+50
+00:06:13,643 --> 00:06:19,828
+We need to 
+prove this thoerem.
+
+51
+00:06:19,939 --> 00:06:26,013
+Proof:
+
+52
+00:06:26,118 --> 00:06:31,501
+Be careful, as before
+we cannot choose 
+
+53
+00:06:31,501 --> 00:06:37,185
+C as follows
+
+54
+00:06:37,185 --> 00:06:43,018
+1/(8*6) times the absolute value
+of those derivatives here,
+
+55
+00:06:43,018 --> 00:06:49,568
+that is C equal to 1/48 times
+
+56
+00:06:49,568 --> 00:06:56,175
+the absolute value of f'''(ξ)+f'''(η)
+
+57
+00:06:56,175 --> 00:07:02,276
+because this would depend on h,
+
+58
+00:07:02,276 --> 00:07:09,913
+since ξ,η do depend on h,
+indeed ξ is between x0 and x0+h/2
+
+59
+00:07:09,913 --> 00:07:17,586
+and η between x0-h/2 and x0.
+
+60
+00:07:17,586 --> 00:07:24,844
+But as before, we can take
+
+61
+00:07:24,971 --> 00:07:33,069
+an upper bound with the maximum
+of the derivatives on the bigger interval.
+
+62
+00:07:33,212 --> 00:07:37,130
+Here are x0, x0-h/2, x0+h/2.

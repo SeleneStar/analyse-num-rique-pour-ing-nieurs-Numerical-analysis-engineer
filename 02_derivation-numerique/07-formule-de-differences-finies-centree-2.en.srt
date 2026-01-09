@@ -1,0 +1,93 @@
+1
+00:00:00,012 --> 00:00:05,444
+We'll now check the 
+central finite difference formula
+
+2
+00:00:05,538 --> 00:00:11,191
+is indeed of order 2 in h
+
+3
+00:00:11,191 --> 00:00:16,357
+So the error between f'(x0) 
+and its approximation by a
+
+4
+00:00:16,357 --> 00:00:21,986
+central finite difference formula
+is in h squared
+
+5
+00:00:21,986 --> 00:00:27,544
+So choose a function f, 
+for example sin(x)
+
+6
+00:00:27,544 --> 00:00:32,896
+Choose a point x0, 
+for example x0=1
+
+7
+00:00:32,896 --> 00:00:37,896
+And we can use a program that
+computes the error for a given h
+
+8
+00:00:37,896 --> 00:00:42,284
+that is the difference between
+f'(x0) and its approximation
+
+9
+00:00:42,284 --> 00:00:46,412
+by the central finite difference 
+formula
+
+10
+00:00:46,412 --> 00:00:50,601
+So for h = 10^(-1), observe 
+an error of 2.2*10^(-4) 
+
+11
+00:00:50,601 --> 00:00:54,816
+So the formula is a lot more precise
+than the forward and backward
+
+12
+00:00:54,816 --> 00:00:59,592
+ finite difference formulaes
+
+13
+00:00:59,592 --> 00:01:04,072
+We expected it, because the error
+is in h² instead of h
+
+14
+00:01:04,228 --> 00:01:09,077
+For h=10^(-2) 
+so when h
+
+15
+00:01:09,234 --> 00:01:13,579
+is divided by 10
+
+16
+00:01:13,664 --> 00:01:18,416
+then the error is approximatively
+
+17
+00:01:18,502 --> 00:01:23,583
+divided by 100.
+
+18
+00:01:23,682 --> 00:01:32,510
+For h=10^(-3) the error
+is divided by 100 again
+
+19
+00:01:32,663 --> 00:01:41,597
+Likewise for 10^(-4).
+
+20
+00:01:41,883 --> 00:01:44,430
+For 10^(-5), the error isn't
+divided by 100 but less

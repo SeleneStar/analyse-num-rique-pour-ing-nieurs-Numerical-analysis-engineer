@@ -1,0 +1,223 @@
+1
+00:00:00,012 --> 00:00:07,989
+Up to now, we have considered a method
+to find the fixed point of a function g.
+
+2
+00:00:08,108 --> 00:00:15,401
+Let x bar such that x bar equals g(x bar),
+
+3
+00:00:15,522 --> 00:00:23,857
+Starting from x_0,
+we have computed
+
+4
+00:00:23,976 --> 00:00:32,224
+the sequence x_n from the scheme
+x_n+1=g(x_n).
+
+5
+00:00:32,351 --> 00:00:39,673
+We have seen that
+
+6
+00:00:39,794 --> 00:00:48,915
+if g'(x) in absolute value
+is strictly smaller than 1
+
+7
+00:00:49,034 --> 00:00:56,069
+and if x_0 is in a neighborhood of x bar,
+that means sufficiently close to x bar,
+
+8
+00:00:56,190 --> 00:01:04,153
+-nous avons vu la définition mathématique
+précise de ce 'suffisamment proche'-
+
+9
+00:01:04,278 --> 00:01:09,892
+then the sequence converges. 
+
+10
+00:01:10,011 --> 00:01:17,595
+However, 
+
+11
+00:01:17,716 --> 00:01:25,017
+I don't know g'(x_bar)
+since I don't know x_bar
+
+12
+00:01:25,134 --> 00:01:33,680
+and what "sufficiently close" means.
+
+13
+00:01:33,800 --> 00:01:37,620
+The Newton method will not allow us
+to improve the "sufficiently close" condition
+
+14
+00:01:37,740 --> 00:01:45,996
+but will allow us to
+remove the condition g'(x bar) smaller than 1.
+
+15
+00:01:46,119 --> 00:01:54,009
+So the question is 
+
+16
+00:01:54,132 --> 00:02:02,441
+how to remove the condition 
+g'(x bar) smaller than 1?
+
+17
+00:02:02,561 --> 00:02:09,921
+The answer is: use Newton's method. 
+
+18
+00:02:10,050 --> 00:02:18,985
+Newton's method is the following:
+coming back to my initial problem,
+
+19
+00:02:19,103 --> 00:02:25,099
+which was to find x bar such that f(x) equals 0.
+I come back to the initial problem
+
+20
+00:02:25,223 --> 00:02:32,830
+which was to find the zero of a function f,
+
+21
+00:02:32,953 --> 00:02:40,800
+here is the graph of the function f,
+
+22
+00:02:40,916 --> 00:02:47,432
+y equal to f(x),
+
+23
+00:02:47,556 --> 00:02:52,098
+I seek x bar such that f(x bar) is equal to 0.
+
+24
+00:02:52,220 --> 00:02:59,768
+Assume x_n is available: I have calculated
+the approximation x_n of x bar
+
+25
+00:02:59,892 --> 00:03:08,463
+and now I want to compute x_n+1.
+
+26
+00:03:08,583 --> 00:03:15,984
+The procedure is the following:
+
+27
+00:03:16,105 --> 00:03:23,167
+I consider the derivative at point x_n
+and search for the intersection
+
+28
+00:03:23,290 --> 00:03:30,033
+of this line with the x axis,
+
+29
+00:03:30,155 --> 00:03:37,557
+this will be x_n+1.
+
+30
+00:03:37,677 --> 00:03:45,525
+et ensuite je vais pouvoir calculer <i>x(n+2)</i>
+et ainsi de suite.
+
+31
+00:03:45,640 --> 00:03:52,327
+What is the expression of x_n+1?
+
+32
+00:03:52,455 --> 00:03:59,510
+Here is x_n, this is f(x_n)
+and the derivative f ' (x_n)
+
+33
+00:03:59,632 --> 00:04:04,046
+is the increment in y divided
+by the increment in x.
+
+34
+00:04:04,167 --> 00:04:11,982
+So the increment in y is f(x_n) minus 0, this distance here,
+
+35
+00:04:12,105 --> 00:04:20,227
+and the increment in x,
+beware of the sign,
+
+36
+00:04:20,351 --> 00:04:27,989
+is x_n minus x_n+1,
+
+37
+00:04:28,110 --> 00:04:36,160
+thus x_n+1 is equal to (x_n minus f(x_n)) divided
+by f ' (x_n).
+
+38
+00:04:36,281 --> 00:04:44,983
+à partir de<i>xn</i>.
+
+39
+00:04:45,101 --> 00:04:52,679
+First remark: the Newton
+method is a fixed point method
+
+40
+00:04:52,802 --> 00:05:00,049
+to find the zero of f. I can write this 
+expression as x_n+1 equal to g(x_n),
+
+41
+00:05:00,166 --> 00:05:07,310
+<i>x(n+1) = g(xn)</i>
+
+42
+00:05:07,430 --> 00:05:14,978
+where the function g is defined for all
+x in R by g(x) equal to ( x - f(x) ) / f ' (x).
+
+43
+00:05:15,102 --> 00:05:22,966
+If the function f is C2 and does not vanish
+
+44
+00:05:23,090 --> 00:05:30,309
+then the denominator is not zero,
+I can compute g'(x).
+
+45
+00:05:30,429 --> 00:05:37,513
+To check if this fixed point method converges
+
+46
+00:05:37,635 --> 00:05:44,907
+I have to compute g'
+at x bar and check that
+
+47
+00:05:44,907 --> 00:05:54,404
+is smaller than 1 in absolute value. 
+
+48
+00:05:54,404 --> 00:06:02,912
+I now compute g'(x) for any x, and I obtain
+
+49
+00:06:02,912 --> 00:06:11,297
+(f ' (x) )^2 in the denominator,
+
+50
+00:06:11,297 --> 00:06:21,161
+for the numerator I get

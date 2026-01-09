@@ -1,0 +1,268 @@
+1
+00:00:00,012 --> 00:00:07,644
+We now present Euler schemes
+
+2
+00:00:07,756 --> 00:00:16,870
+to solve numerically 
+a differential equation.
+
+3
+00:00:16,986 --> 00:00:24,187
+We start with the forward
+Euler scheme.
+
+4
+00:00:24,298 --> 00:00:30,527
+Here is t and there is the solution u(t)
+
+5
+00:00:30,643 --> 00:00:38,085
+of the differential equation, 
+
+6
+00:00:38,202 --> 00:00:45,621
+here is u(0) at time 0.
+
+7
+00:00:45,739 --> 00:00:52,258
+The idea is to select
+discrete time values
+
+8
+00:00:52,375 --> 00:00:58,872
+t0, t1, t2, t3 until tn,
+
+9
+00:00:58,983 --> 00:01:07,206
+here you have t4.
+
+10
+00:01:07,318 --> 00:01:12,451
+all these points are distant
+by h, which is the time step,
+
+11
+00:01:12,568 --> 00:01:19,742
+thus tn=h*n, 
+n=0,1,2, etc...
+
+12
+00:01:19,858 --> 00:01:28,048
+The goal is to compute
+approximations u_n
+
+13
+00:01:28,165 --> 00:01:34,982
+of u at these discrete times tn.
+
+14
+00:01:35,095 --> 00:01:42,510
+Here is u at time t4.
+
+15
+00:01:42,626 --> 00:01:47,906
+Here are the approximations
+
+16
+00:01:48,023 --> 00:01:55,318
+starting from u0, here is 
+the approximation u1,
+
+17
+00:01:55,432 --> 00:02:01,900
+of u at the time t1,
+
+18
+00:02:02,021 --> 00:02:09,658
+u2 of u at the time t2,
+
+19
+00:02:09,771 --> 00:02:17,534
+u3 of u at the time t3,
+
+20
+00:02:17,646 --> 00:02:24,924
+and u4, the approximation 
+of u at the time t4.
+
+21
+00:02:25,036 --> 00:02:29,540
+So from u0, chosen as
+
+22
+00:02:29,654 --> 00:02:33,475
+the initial value,
+
+23
+00:02:33,590 --> 00:02:39,211
+we will compute an
+approximation u1.
+
+24
+00:02:39,322 --> 00:02:48,558
+then, from u1 we will 
+compute u2,
+
+25
+00:02:48,674 --> 00:02:54,756
+the approximation of u at the time t2, 
+and so on.
+
+26
+00:02:54,869 --> 00:02:59,227
+So, from u_n we will compute u_(n+1) the approximation
+
+27
+00:02:59,340 --> 00:03:06,123
+of u at the time t(n+1).
+
+28
+00:03:06,236 --> 00:03:11,202
+The question is: 
+how to compute
+
+29
+00:03:11,202 --> 00:03:16,914
+u_(n+1) from u_n?
+
+30
+00:03:17,021 --> 00:03:24,347
+This is marching method in time,
+
+31
+00:03:24,455 --> 00:03:32,043
+which corresponds to intuition,
+predict the future from the present.
+
+32
+00:03:32,155 --> 00:03:40,111
+So, how to go from u_n to u_(n+1)?
+
+33
+00:03:40,224 --> 00:03:47,541
+We shall use Euler's forward scheme.
+
+34
+00:03:47,664 --> 00:03:54,092
+Again, I know u_n, I want to compute u_(n+1),
+
+35
+00:03:54,197 --> 00:04:00,598
+the differential equation 
+is u'(t)=f(u(t),t),
+
+36
+00:04:00,711 --> 00:04:08,465
+I am now writing the term corresponding to u',
+
+37
+00:04:08,583 --> 00:04:15,812
+(u_(n+1)-u_n)/h,
+
+38
+00:04:15,812 --> 00:04:21,396
+which must be equal to f(u_n, t_n).
+
+39
+00:04:21,511 --> 00:04:29,585
+How is this scheme obtained?
+
+40
+00:04:29,696 --> 00:04:37,696
+comment obtient-on 
+ce schéma d'Euler ?
+
+41
+00:04:37,809 --> 00:04:45,856
+Well, write the differential 
+equation at time tn.
+
+42
+00:04:45,969 --> 00:04:53,512
+We have u'(t_n)=f(u(t_n),t_n).
+
+43
+00:04:53,622 --> 00:05:00,027
+The differential equation is satisfied
+for all nonnegative t,
+
+44
+00:05:00,139 --> 00:05:08,425
+I simply write it at time tn.
+
+45
+00:05:08,543 --> 00:05:12,608
+Then, we use a finite difference formula,
+
+46
+00:05:12,723 --> 00:05:19,755
+the forward difference method, 
+to approximate u'(tn),
+
+47
+00:05:19,866 --> 00:05:25,801
+Donc, on utilise une formule 
+de différence finie progressive
+
+48
+00:05:25,920 --> 00:05:32,877
+pour approcher <i>u</i> point au temps <i>tn</i>.
+
+49
+00:05:32,991 --> 00:05:40,533
+We did this in chapter 2, 
+we've introduced finite
+
+50
+00:05:40,647 --> 00:05:49,403
+difference formulas to 
+approach derivatives
+
+51
+00:05:49,514 --> 00:05:55,574
+of order 1 or order 2.
+
+52
+00:05:55,684 --> 00:06:02,979
+de différence finie progressive.
+
+53
+00:06:03,093 --> 00:06:07,719
+We will approach u'(tn)
+
+54
+00:06:07,833 --> 00:06:14,352
+by u(t(n+1))
+
+55
+00:06:14,469 --> 00:06:21,035
+minus u(tn), divided by h.
+
+56
+00:06:21,155 --> 00:06:28,331
+Voilà une formule 
+de différence finie progressive
+
+57
+00:06:28,448 --> 00:06:35,653
+pour approcher <i>u</i> ' au temps <i>tn</i>.
+
+58
+00:06:35,766 --> 00:06:42,721
+Donc, ceci doit être égal à <i>f(u)</i>
+au temps <i>tn, tn</i>,
+
+59
+00:06:42,834 --> 00:06:49,619
+mais ici, j'avais 
+une équation différentielle
+
+60
+00:06:49,733 --> 00:06:57,758
+<i>u</i> point au temps <i>tn</i> = <i>f(u) tn, tn</i>.
+
+61
+00:06:57,871 --> 00:07:04,584
+I replaced u' at the time tn 
+by a forward finite difference formula

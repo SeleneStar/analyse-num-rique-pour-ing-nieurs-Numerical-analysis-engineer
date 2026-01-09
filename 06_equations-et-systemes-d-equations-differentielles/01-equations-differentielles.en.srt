@@ -1,0 +1,38 @@
+1
+00:00:00,012 --> 00:00:04,385
+Hello and welcome to chapter 9:
+
+2
+00:00:04,473 --> 00:00:09,869
+differential equations.
+
+3
+00:00:09,958 --> 00:00:15,594
+In this course,
+
+4
+00:00:15,685 --> 00:00:21,055
+we'll only introduce
+
+5
+00:00:21,143 --> 00:00:27,102
+numerical methods for 
+differential equations.
+
+6
+00:00:27,187 --> 00:00:33,095
+There are entire books
+dedicated to this subject.
+
+7
+00:00:33,177 --> 00:00:38,875
+I will mainly talk 
+
+8
+00:00:38,957 --> 00:00:43,892
+about differential equations
+of first order.
+
+9
+00:00:43,972 --> 00:00:46,646
+I will state the problem,

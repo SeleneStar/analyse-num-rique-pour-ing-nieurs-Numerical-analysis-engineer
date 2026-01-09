@@ -1,0 +1,234 @@
+1
+00:00:00,012 --> 00:00:07,268
+I just introduced the forward
+Euler's method.
+
+2
+00:00:07,380 --> 00:00:14,674
+(u_(n+1)- u_n)/h = f(u_n, tn).
+
+3
+00:00:14,786 --> 00:00:21,642
+Now I will present Euler's
+backward method,
+
+4
+00:00:21,753 --> 00:00:28,000
+which is written : 
+(u_(n+1) - u_n)/h,
+
+5
+00:00:28,112 --> 00:00:32,388
+as in the forward method
+
+6
+00:00:32,498 --> 00:00:40,341
+and instead of f(u_n,tn)
+we write f(u_(n+1),t(n+1)).
+
+7
+00:00:40,455 --> 00:00:46,554
+How do we get this method ?
+
+8
+00:00:46,664 --> 00:00:54,649
+Well, we write the 
+differential equation at 
+
+9
+00:00:54,759 --> 00:01:01,833
+time t(n+1,)
+
+10
+00:01:01,945 --> 00:01:08,612
+so u'(t(n+1))= f(u(t(n+1)),t(n+1))
+
+11
+00:01:08,730 --> 00:01:14,258
+this time we use a backward 
+finite difference formula,
+
+12
+00:01:14,363 --> 00:01:20,859
+in other words we'll approach
+u'(t(n+1))
+
+13
+00:01:20,967 --> 00:01:27,933
+by (u(t(n+1))-u(t(n+1)-h))/h
+
+14
+00:01:28,047 --> 00:01:35,117
+this must be equal to f(u(t(n+1)),t(n+1))
+
+15
+00:01:35,227 --> 00:01:41,728
+plus obviously a remainder of 
+order 1 in h, since I used a backward
+
+16
+00:01:41,843 --> 00:01:49,395
+finite difference formula.
+
+17
+00:01:49,506 --> 00:01:53,807
+That was in chapter 2 of the course.
+
+18
+00:01:53,917 --> 00:02:00,064
+Now, to get the scheme, 
+I simply replace
+
+19
+00:02:00,176 --> 00:02:07,799
+u(t(n+1)), the exact solution at 
+the time t(n+1),
+
+20
+00:02:07,914 --> 00:02:14,715
+which I do not know, 
+by u_(n+1).
+
+21
+00:02:14,831 --> 00:02:21,904
+I replace u(tn) which I 
+do not know,
+
+22
+00:02:22,017 --> 00:02:28,825
+by u_n, and likewise here, 
+f(u_(n+1),t(n+1)),
+
+23
+00:02:28,940 --> 00:02:34,239
+I give up on the term in O(h)
+
+24
+00:02:34,347 --> 00:02:41,418
+and get Euler's backward method.
+
+25
+00:02:41,533 --> 00:02:48,364
+This scheme is an implicit scheme.
+
+26
+00:02:48,475 --> 00:02:55,442
+What does this mean?
+
+27
+00:02:55,555 --> 00:03:00,713
+Well, there is an implicit relation
+between u_(n+1) and u_n,
+
+28
+00:03:00,830 --> 00:03:07,912
+so I cannot write 
+u_(n+1) =...
+
+29
+00:03:08,023 --> 00:03:14,877
+since u_(n+1) appears here and there,
+
+30
+00:03:14,996 --> 00:03:21,871
+But I can write the method 
+in the following way:
+
+31
+00:03:21,982 --> 00:03:29,471
+I can write 
+(u_(n+1)-u_n)-h*f(u_(n+1),t(n+1)),
+
+32
+00:03:29,582 --> 00:03:36,583
+this must be equal to 0,
+so if I denote this as
+
+33
+00:03:36,693 --> 00:03:40,410
+g(u_(n+1)), it 
+boils down to finding the 0 of the function g.
+
+34
+00:03:40,521 --> 00:03:46,814
+So u_(n+1) is the zero of the function g.
+
+35
+00:03:46,930 --> 00:03:53,907
+The function g which is defined 
+for all x in ℝ
+
+36
+00:03:54,022 --> 00:03:57,741
+by g(x)=x, 
+so I replace u_(n+1) by x,
+
+37
+00:03:57,850 --> 00:04:04,772
+x-u_n, which is known, 
+minus f(x,t(n+1)).
+
+38
+00:04:04,886 --> 00:04:11,336
+And to find the zero of the function
+I will use 
+
+39
+00:04:11,446 --> 00:04:17,405
+Newton's method, 
+so I will need g':
+
+40
+00:04:17,517 --> 00:04:24,301
+g'(x)=1, 
+u_n is know, minus here
+
+41
+00:04:24,415 --> 00:04:30,980
+df*dx at (x,t(n+1)).
+
+42
+00:04:31,094 --> 00:04:39,119
+So Newton's method is
+written in the following way:
+
+43
+00:04:39,233 --> 00:04:46,930
+The Newton method that let
+us from u_n
+
+44
+00:04:47,040 --> 00:04:54,544
+which we know, to find u_(n+1), 
+such that g(u_(n+1))=0.
+
+45
+00:04:54,653 --> 00:05:00,466
+I start from u_n,
+
+46
+00:05:00,580 --> 00:05:07,307
+which is the last value I computed.
+
+47
+00:05:07,416 --> 00:05:14,665
+Then I do a loop
+m=0,1,2, etc ...
+
+48
+00:05:14,772 --> 00:05:22,112
+It is the Newton's loop,
+
+49
+00:05:22,222 --> 00:05:29,160
+so I let x_(m+1)=x_m-g(x_m), 
+(I am looking for the zero of g)
+
+50
+00:05:29,271 --> 00:05:37,698
+divided by g'(xm).
+
+51
+00:05:37,805 --> 00:05:40,883
+So g(x_m) = x_m-u_n (which we know)
+-f(x_m,t(n+1))/g'(x_m),

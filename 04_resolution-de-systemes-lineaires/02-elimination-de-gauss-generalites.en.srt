@@ -1,0 +1,209 @@
+1
+00:00:00,012 --> 00:00:04,995
+We'll start this lesson 
+by recalling
+
+2
+00:00:05,087 --> 00:00:09,871
+Gaussian elimination, you have already
+introduced this method in your linear algebra course.
+
+3
+00:00:09,962 --> 00:00:15,500
+We'll see this method again 
+in a more algorithmic form.
+
+4
+00:00:15,587 --> 00:00:20,989
+So we want to solve the 
+linear system Ax=b
+
+5
+00:00:21,091 --> 00:00:27,032
+where A is a NxN matrix.
+
+6
+00:00:27,137 --> 00:00:32,942
+Here is A, with N rows and N columns,
+
+7
+00:00:33,044 --> 00:00:38,987
+its first entry is a11
+
+8
+00:00:39,090 --> 00:00:46,148
+and goes to a1N, first row,
+ Nth column
+
+9
+00:00:46,274 --> 00:00:53,572
+Then we have the first
+ column here,
+
+10
+00:00:53,703 --> 00:01:00,908
+so the entries a11 to aN1,
+
+11
+00:01:01,144 --> 00:01:06,600
+and finally, at the last row, 
+last column
+
+12
+00:01:06,702 --> 00:01:11,944
+we have the coefficient aNN.
+
+13
+00:01:12,042 --> 00:01:17,459
+Here is our matrix A.
+
+14
+00:01:17,639 --> 00:01:22,641
+I am looking for the unknown
+vector x such that Ax=b
+
+15
+00:01:22,736 --> 00:01:27,715
+with entries x1, x2, ..., xN,
+
+16
+00:01:27,808 --> 00:01:33,173
+and b the right side of the equation
+
+17
+00:01:33,267 --> 00:01:39,498
+with entries b1, b2, ..., bN.
+
+18
+00:01:39,604 --> 00:01:45,687
+Here are x and b.
+
+19
+00:01:45,795 --> 00:01:52,381
+The principle of 
+Gaussian elimination
+
+20
+00:01:52,381 --> 00:01:59,539
+is to transform the linear system
+
+21
+00:01:59,664 --> 00:02:07,547
+making linear combinations of
+rows and columns,
+
+22
+00:02:07,669 --> 00:02:14,546
+in a linear system
+that I'll write,
+
+23
+00:02:14,665 --> 00:02:20,979
+a linear system with N lines and 
+N columns,
+
+24
+00:02:21,093 --> 00:02:27,653
+I'll call the matrix of the system, U
+
+25
+00:02:27,765 --> 00:02:34,408
+U stands for 
+
+26
+00:02:34,525 --> 00:02:41,385
+upper triangular matrix,
+
+27
+00:02:41,595 --> 00:02:47,352
+this upper triangular matrix has 1's 
+on its diagonal
+
+28
+00:02:47,467 --> 00:02:54,134
+and 0 below.
+
+29
+00:02:54,251 --> 00:03:00,064
+The solution of the linear system,
+
+30
+00:03:00,256 --> 00:03:06,032
+is still the vector x
+with entries x1, x2, ..., xN,
+
+31
+00:03:06,137 --> 00:03:11,385
+and the right side of the equation changed,
+
+32
+00:03:11,486 --> 00:03:16,352
+I'll call it d, with entries 
+d1, d2, ..., dN.
+
+33
+00:03:16,519 --> 00:03:21,125
+Here is d, and here is x.
+
+34
+00:03:21,214 --> 00:03:26,085
+And the coefficients of the matrix U
+
+35
+00:03:26,244 --> 00:03:31,442
+are U12 in first row, second column,
+
+36
+00:03:31,537 --> 00:03:36,962
+until U1N at the first row, 
+Nth column
+
+37
+00:03:37,057 --> 00:03:42,131
+and so on we have the entry U(N-1)N.
+
+38
+00:03:42,227 --> 00:03:48,105
+So the goal is
+
+39
+00:03:48,204 --> 00:03:53,277
+starting with Ax=b
+
+40
+00:03:53,381 --> 00:03:58,661
+to end up with this system Ux=d
+
+41
+00:03:58,771 --> 00:04:04,815
+in N steps.
+
+42
+00:04:04,916 --> 00:04:10,906
+The first step is as follows.
+
+43
+00:04:11,011 --> 00:04:17,378
+Here is the matrix A,
+
+44
+00:04:17,483 --> 00:04:23,138
+what we do is
+
+45
+00:04:23,239 --> 00:04:29,317
+put a 1 here, 
+instead of coefficient a11,
+
+46
+00:04:29,422 --> 00:04:35,579
+by simply dividing the line by the 
+first entry a11,
+
+47
+00:04:35,692 --> 00:04:41,021
+provided it's nonzero,
+
+48
+00:04:41,117 --> 00:04:46,278
+then we put a 0 here at the coefficient a21,

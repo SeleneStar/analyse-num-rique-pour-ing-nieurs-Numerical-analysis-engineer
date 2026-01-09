@@ -1,0 +1,455 @@
+1
+00:00:00,012 --> 00:00:06,470
+We'll now study the Gaussian 
+elimination algorithm on an example.
+
+2
+00:00:06,586 --> 00:00:13,597
+I want to solve the linear system Ax=b,
+
+3
+00:00:13,718 --> 00:00:21,032
+x is the vector of the unkowns, 
+x1, x2 until xN
+
+4
+00:00:21,256 --> 00:00:26,888
+b is the right side of the equation 
+with entries b1, ..., bN.
+
+5
+00:00:27,101 --> 00:00:32,489
+and the matrix A
+has a particular structure,
+
+6
+00:00:32,684 --> 00:00:39,463
+it is a tridiagonal matrix.
+
+7
+00:00:39,569 --> 00:00:45,225
+There are 3's on the diagonal,
+
+8
+00:00:45,225 --> 00:00:49,584
+-1 just below the diagonal ,
+
+9
+00:00:49,672 --> 00:00:54,117
+(the subdiagonal)
+
+10
+00:00:54,269 --> 00:00:58,625
+-2 just above,
+
+11
+00:00:58,709 --> 00:01:03,384
+ (the superdiagonal)
+
+12
+00:01:03,384 --> 00:01:12,375
+and all the other entries are 0.
+
+13
+00:01:12,534 --> 00:01:19,392
+Here is the matrix A for the linear
+ system I must solve, Ax=b.
+
+14
+00:01:19,511 --> 00:01:24,032
+We'll see in chapters 10 to 14
+
+15
+00:01:24,192 --> 00:01:29,146
+that the discretization 
+of partial differential equations
+
+16
+00:01:29,232 --> 00:01:33,708
+in one space dimension
+
+17
+00:01:33,792 --> 00:01:40,633
+leads to such
+tridiagonal matrices.
+
+18
+00:01:40,754 --> 00:01:48,283
+The goal is to transform
+this linear system Ax=b
+
+19
+00:01:48,405 --> 00:01:55,991
+in an equivalent system
+Ux=d
+
+20
+00:01:56,128 --> 00:02:04,272
+where U is an upper triangular matrix,
+
+21
+00:02:04,408 --> 00:02:11,200
+so I have 1's on its diagonal,
+
+22
+00:02:11,200 --> 00:02:17,176
+and 0 in the lower triangular part.
+
+23
+00:02:17,176 --> 00:02:22,727
+Since I chose U as an
+upper triangular matrix,
+
+24
+00:02:22,834 --> 00:02:29,756
+and because the matrix on 
+the left handside is tridiagonal
+
+25
+00:02:29,874 --> 00:02:38,756
+the upper triangular 
+part will be
+
+26
+00:02:38,911 --> 00:02:47,503
+reduced to only a line above
+the diagonal with entries u1,u2, ... uN-1.
+
+27
+00:02:47,651 --> 00:02:52,769
+Here is the same vector x
+ of unknowns,
+
+28
+00:02:52,864 --> 00:02:58,666
+and the right side will be changed,
+
+29
+00:02:58,765 --> 00:03:03,869
+it's now the vector d, 
+with entries d1, d2, ..., dN.
+
+30
+00:03:03,869 --> 00:03:09,337
+What are the steps of this 
+algorithm ?
+
+31
+00:03:09,337 --> 00:03:14,473
+Step 1 : We want a 1 
+at the top here
+
+32
+00:03:14,473 --> 00:03:20,072
+and 0 below.
+
+33
+00:03:20,072 --> 00:03:25,454
+There are already 0 below here,
+
+34
+00:03:25,632 --> 00:03:32,705
+so I only need to transform
+this 3 in 1 and this -1 in 0.
+
+35
+00:03:32,705 --> 00:03:38,724
+So in order to transform
+this 3 into a 1
+
+36
+00:03:38,845 --> 00:03:46,032
+I take the first line which is
+3*x1-2*x2=b1,
+
+37
+00:03:46,154 --> 00:03:52,809
+I divide it by 3
+
+38
+00:03:53,031 --> 00:03:59,335
+which is the diagonal entry.
+
+39
+00:03:59,440 --> 00:04:04,583
+We get
+
+40
+00:04:04,780 --> 00:04:10,643
+x1-(2/3)x2 = b1/3.
+
+41
+00:04:10,749 --> 00:04:16,793
+égal <i>b1</i> que je dois diviser par 3,
+
+42
+00:04:16,899 --> 00:04:25,243
+In the algorithm I will 
+call this entry u1
+
+43
+00:04:25,508 --> 00:04:33,503
+so we found the u1 we needed,
+
+44
+00:04:33,662 --> 00:04:40,565
+ce coefficient,
+
+45
+00:04:40,695 --> 00:04:48,047
+and then I must divide
+b1 by 3.
+
+46
+00:04:48,288 --> 00:04:57,014
+I will only write down 
+the first 2 lines
+
+47
+00:04:57,167 --> 00:05:05,587
+of the linear system I get.
+
+48
+00:05:05,745 --> 00:05:15,155
+Here on the second line 
+I still have -1, 3, 2,
+
+49
+00:05:15,304 --> 00:05:22,427
+Here are the first lines of the 
+linear system.
+
+50
+00:05:22,559 --> 00:05:30,200
+There is have b2 and we
+ can continue all the way down.
+
+51
+00:05:30,329 --> 00:05:36,046
+Then I will transform this
+-1 in a 0,
+
+52
+00:05:36,144 --> 00:05:40,745
+so I add the 2 first lines.
+
+53
+00:05:40,910 --> 00:05:46,107
+When computing this sum,
+
+54
+00:05:46,195 --> 00:05:51,155
+I will get a 0 here,
+
+55
+00:05:51,242 --> 00:05:55,921
+so I will have 1, u1, and still x1 and x2,
+
+56
+00:05:56,007 --> 00:06:00,824
+then here I will get 
+0, 3+u1, -2+0
+
+57
+00:06:00,912 --> 00:06:05,165
+because we summed the first 
+and second lines.
+
+58
+00:06:05,252 --> 00:06:09,945
+et -2 + 0 au-dessus.
+
+59
+00:06:10,032 --> 00:06:15,782
+On the right handside, 
+I'll call this quantity b1,
+
+60
+00:06:15,782 --> 00:06:26,575
+so I get b1 on the first line
+and b1+b2 on the second.
+
+61
+00:06:26,575 --> 00:06:34,985
+So that is my linear system
+
+62
+00:06:35,137 --> 00:06:42,463
+when I sum the first 2 lines.
+
+63
+00:06:42,583 --> 00:06:52,247
+<i>(écrit)</i>
+
+64
+00:06:52,413 --> 00:07:04,390
+Now, 
+
+65
+00:07:04,593 --> 00:07:09,867
+what we need to succeed is, 
+
+66
+00:07:09,966 --> 00:07:15,478
+we want a 1 here,
+
+67
+00:07:15,655 --> 00:07:20,726
+so I must transform 3+u1 into 1,
+
+68
+00:07:20,820 --> 00:07:27,065
+so I must divide
+this second line by (3+u1).
+
+69
+00:07:27,183 --> 00:07:34,125
+I have 1, u1 on the first line, 
+
+70
+00:07:34,253 --> 00:07:41,569
+here x1, x2.
+
+71
+00:07:41,809 --> 00:07:49,071
+and here b1,
+
+72
+00:07:49,189 --> 00:07:55,932
+when dividing this line by (3+u1),
+
+73
+00:07:56,049 --> 00:08:02,828
+I get a 1 wher the 3+u1 was,
+
+74
+00:08:02,943 --> 00:08:09,229
+here I have -2/ (3+u1).
+
+75
+00:08:09,338 --> 00:08:15,125
+I'll call this u2, which 
+is the u2 I was looking for.
+
+76
+00:08:15,328 --> 00:08:21,016
+I must take the right side
+b1+b2,
+
+77
+00:08:21,118 --> 00:08:26,983
+and divide it by 3+u1.
+
+78
+00:08:27,082 --> 00:08:31,745
+So in this 
+
+79
+00:08:31,845 --> 00:08:37,369
+linear system, I already 
+
+80
+00:08:37,480 --> 00:08:43,513
+have u1, u2, 
+
+81
+00:08:43,631 --> 00:08:50,436
+and also d1 and d2.
+
+82
+00:08:50,552 --> 00:08:56,295
+Now I can write the 
+Gaussian elimination algorithm.
+
+83
+00:08:56,409 --> 00:09:01,604
+We started from b, 
+
+84
+00:09:01,604 --> 00:09:07,182
+the N-vector with entries bj, 
+j = 1,...,N,
+
+85
+00:09:07,182 --> 00:09:13,818
+and we need the vector u that
+ is over the diagonal of the matrix u,
+
+86
+00:09:13,936 --> 00:09:20,347
+which is a (N-1)vector 
+with entries uj.
+
+87
+00:09:20,589 --> 00:09:27,316
+What did we do ?
+
+88
+00:09:27,443 --> 00:09:34,869
+The first step was to take u1= -2/3,
+
+89
+00:09:34,869 --> 00:09:40,781
+and also b1 = b1/3, 
+we divided the first line by 3.
+
+90
+00:09:40,781 --> 00:09:45,953
+It is the initialization step.
+
+91
+00:09:45,953 --> 00:09:51,655
+u1 = -2/3 and b1 = b1/3.
+
+92
+00:09:51,760 --> 00:09:57,946
+Then I do a loop, 
+
+93
+00:09:57,946 --> 00:10:03,069
+Here after the first step, 
+I only drew the second line, 
+
+94
+00:10:03,069 --> 00:10:08,601
+but imagine we go to
+
+95
+00:10:08,601 --> 00:10:13,721
+the last line, 
+or last but one.
+
+96
+00:10:13,721 --> 00:10:17,688
+I do a loop for i going 
+from 2 to N-1,
+
+97
+00:10:17,688 --> 00:10:21,646
+the last but one line.
+
+98
+00:10:21,646 --> 00:10:25,543
+I take here u2=-2/(3+u1),
+
+99
+00:10:25,543 --> 00:10:29,491
+so ui = -2/(3+u(i-1)),
+
+100
+00:10:29,491 --> 00:10:33,474
+so for i=2
+
+101
+00:10:33,474 --> 00:10:38,335
+I already have u1  which 
+appears in the formula for u2.
+
+102
+00:10:38,335 --> 00:10:43,072
+Then I must do the same
+thing on the right side, 
+
+103
+00:10:43,072 --> 00:10:44,316
+bi = (bi+b(i-1))/(3+u(i-1)),

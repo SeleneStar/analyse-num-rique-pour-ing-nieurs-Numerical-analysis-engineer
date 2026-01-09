@@ -1,0 +1,333 @@
+1
+00:00:00,012 --> 00:00:07,541
+I will now discuss the stability 
+of Euler's schemes
+
+2
+00:00:07,656 --> 00:00:16,454
+when solving the following differential equation:
+
+3
+00:00:16,572 --> 00:00:23,581
+On se donne un β positif, 
+et on considère l'équation différentielle
+
+4
+00:00:23,700 --> 00:00:30,891
+u'(t)=-β*u(t) for β nonnegative
+
+5
+00:00:31,009 --> 00:00:39,143
+and with an initial value u(0)=u0.
+
+6
+00:00:39,259 --> 00:00:43,905
+The unique solution
+is given by u(t)=u0*exp(-βt)
+
+7
+00:00:43,905 --> 00:00:51,418
+and so I can plot the solution,
+
+8
+00:00:51,418 --> 00:00:59,111
+here is t,
+
+9
+00:00:59,111 --> 00:01:05,374
+start from u0,
+
+10
+00:01:05,374 --> 00:01:12,856
+here is u0*exp(-βt).
+
+11
+00:01:12,856 --> 00:01:21,604
+Note that the limit
+when t goes to the infinity
+
+12
+00:01:21,604 --> 00:01:29,070
+of u(t) is 0.
+
+13
+00:01:29,070 --> 00:01:36,040
+I will require about the numerical scheme iss the 
+following: given a numerical scheme
+
+14
+00:01:36,040 --> 00:01:43,368
+that allows to compute
+approximations u_0, u_1, u_2, ..., u_n
+
+15
+00:01:43,368 --> 00:01:49,231
+and from u_n, compute u_(n+1)
+
+16
+00:01:49,231 --> 00:01:54,659
+where u_(n+1) is an approximation of u 
+at the time t(n+1),
+
+17
+00:01:54,659 --> 00:02:02,198
+I would like to reproduce this property
+from a numerical standpoint.
+
+18
+00:02:02,198 --> 00:02:09,500
+I require the following :
+
+19
+00:02:09,500 --> 00:02:15,397
+Definition: the 
+method is stable,
+
+20
+00:02:15,397 --> 00:02:22,650
+there are several definitions of 
+stability,
+
+21
+00:02:22,650 --> 00:02:26,908
+this is one the simplest,
+
+22
+00:02:26,908 --> 00:02:33,537
+the method is stable if the limit
+when n goes to the infinity
+
+23
+00:02:33,537 --> 00:02:41,101
+of u_n is 0.
+
+24
+00:02:41,101 --> 00:02:46,267
+For instance, here are approximations, 
+
+25
+00:02:46,389 --> 00:02:53,025
+here u1, u 2, etc ...
+
+26
+00:02:53,025 --> 00:02:58,982
+and I want these approximations to
+go to 0 when n goes to the infinity.
+
+27
+00:02:59,098 --> 00:03:05,116
+Let's now consider Euler's 
+forward method
+
+28
+00:03:05,235 --> 00:03:12,374
+for this differential equation:
+(u_(n+1)-u_n)/h
+
+29
+00:03:12,494 --> 00:03:19,228
+h is the time step,
+
+30
+00:03:19,345 --> 00:03:26,176
+tn=n*h,
+
+31
+00:03:26,296 --> 00:03:34,125
+equals -β*u_n,
+
+32
+00:03:34,244 --> 00:03:38,861
+that is to say 
+u_(n+1)=(1-βh)*u_n
+
+33
+00:03:38,980 --> 00:03:46,427
+so it is a geometric sequence
+of progression (1-βh),
+
+34
+00:03:46,545 --> 00:03:51,779
+so u_(n+1)=(-βh)^(n+1)*u_0,
+
+35
+00:03:51,893 --> 00:03:59,185
+which goes to 0 when 
+n goes to the infinity if and only if
+
+36
+00:03:59,185 --> 00:04:05,966
+the progression (1-βh) in absolute value
+is less than 1,
+
+37
+00:04:06,082 --> 00:04:14,496
+In other words if and only if
+-1<1-βh<1,
+
+38
+00:04:14,617 --> 00:04:18,647
+β and h being nonnegative, 
+1-βh is always less than 1
+
+39
+00:04:18,766 --> 00:04:23,658
+but the other inequality yields
+
+40
+00:04:23,781 --> 00:04:31,151
+βh is less than 2, so h is less than 2/β.
+
+41
+00:04:31,269 --> 00:04:38,808
+So Euler's
+forward scheme
+
+42
+00:04:38,932 --> 00:04:46,201
+is stable when h is less than or equal to 2/β.
+
+43
+00:04:46,318 --> 00:04:54,144
+What happens when it's not the case?
+
+44
+00:04:54,262 --> 00:05:02,369
+If I take h, 
+greater than 2/β,
+
+45
+00:05:02,489 --> 00:05:10,108
+u_n goes to the infinity
+
+46
+00:05:10,231 --> 00:05:17,575
+when n goes to the infinity, 
+
+47
+00:05:17,692 --> 00:05:25,705
+which is not a desired property
+
+48
+00:05:25,819 --> 00:05:34,977
+since the exact solution u
+converges to 0.
+
+49
+00:05:35,093 --> 00:05:41,772
+This stability condition is a drawback,
+
+50
+00:05:41,892 --> 00:05:49,491
+because if β is large, then 
+the time step h must be small,
+
+51
+00:05:49,611 --> 00:05:57,518
+so if I want to make a simulation,
+
+52
+00:05:57,636 --> 00:06:05,280
+for example to forecast the weather 
+for 24hour, I will 
+
+53
+00:06:05,280 --> 00:06:14,127
+have to use small time steps, 
+which is not desirable.
+
+54
+00:06:14,244 --> 00:06:22,278
+Let's now go to Euler's
+backward method.
+
+55
+00:06:22,396 --> 00:06:30,120
+Euler's backward scheme on this
+differential equation
+
+56
+00:06:30,238 --> 00:06:36,199
+reduces to (u_(n+1)-u_n)/h=-βu_(n+1)
+
+57
+00:06:36,321 --> 00:06:42,940
+so u_(n+1)=u_n/(1+βh).
+
+58
+00:06:43,064 --> 00:06:48,700
+Again, we have a geometric sequence, 
+with progression 1/(1+βh),
+
+59
+00:06:48,818 --> 00:06:57,203
+by induction, u_(n+1)=u_0*(1/(1+βh))^(n+1)
+
+60
+00:06:57,324 --> 00:07:04,800
+and this quantity goes to 0
+when n goes to the infinity
+
+61
+00:07:04,916 --> 00:07:13,128
+if and only if the progression
+is less than 1,
+
+62
+00:07:13,247 --> 00:07:21,129
+1/(1+βh)
+
+63
+00:07:21,247 --> 00:07:27,974
+β and h being nonnegative,
+
+64
+00:07:28,096 --> 00:07:35,395
+cette quantité-là est positive
+
+65
+00:07:35,509 --> 00:07:43,570
+-je peux enlever la valeur absolue-
+
+66
+00:07:43,684 --> 00:07:50,893
+which is always the case,
+
+67
+00:07:51,016 --> 00:07:57,820
+for all nonnegative h, 
+
+68
+00:07:57,942 --> 00:08:05,079
+1/(1+βh) is less than 1.
+
+69
+00:08:05,199 --> 00:08:13,254
+It suffices to study the function 1/(1+x)
+
+70
+00:08:13,372 --> 00:08:20,689
+with x nonnegative.
+
+71
+00:08:20,810 --> 00:08:27,872
+So this backward Euler's scheme is 
+
+72
+00:08:27,992 --> 00:08:35,437
+stable for any poistive h, we say it is
+unconditionally stable.
+
+73
+00:08:35,555 --> 00:08:42,791
+which means it is stable
+without condition on h,
+
+74
+00:08:42,914 --> 00:08:50,281
+unlike Euler's forward method,
+
+75
+00:08:50,402 --> 00:08:51,996
+stable if h is less than or
+equal to 2/β.

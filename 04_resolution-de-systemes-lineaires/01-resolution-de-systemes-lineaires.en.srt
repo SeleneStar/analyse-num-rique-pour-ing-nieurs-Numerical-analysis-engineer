@@ -1,0 +1,233 @@
+1
+00:00:00,012 --> 00:00:05,018
+Hello and welcome to chapter 4.
+
+2
+00:00:05,112 --> 00:00:10,696
+Today we'll discuss chapters 
+4, 5, and 6 of the book:
+
+3
+00:00:10,792 --> 00:00:15,792
+solving linear systems.
+
+4
+00:00:15,887 --> 00:00:23,081
+The problem we want to solve is 
+the following:
+
+5
+00:00:23,212 --> 00:00:30,801
+Given N a positive integer
+
+6
+00:00:30,932 --> 00:00:38,456
+supposed to be large,
+
+7
+00:00:38,694 --> 00:00:45,685
+N goes from 10 to 10^9, a billion,
+
+8
+00:00:45,908 --> 00:00:52,951
+given a matrix A
+
+9
+00:00:53,172 --> 00:01:01,473
+with N rows and N columns,
+
+10
+00:01:01,606 --> 00:01:08,015
+we'll note the entries by aij, 
+both i and j going from 1 to N,
+
+11
+00:01:08,155 --> 00:01:17,045
+I assume that this matrix 
+is regular,
+
+12
+00:01:17,309 --> 00:01:25,029
+regular is the numerical analysis term for
+
+13
+00:01:25,284 --> 00:01:32,792
+invertible, that is
+A^-1 exists
+
+14
+00:01:33,042 --> 00:01:41,485
+(we never compute A^-1),
+
+15
+00:01:41,635 --> 00:01:51,142
+or the determinant of A
+is different from 0 and so on,
+
+16
+00:01:51,142 --> 00:02:00,204
+here are other characterisations 
+of a matrix being invertible,
+
+17
+00:02:00,204 --> 00:02:05,821
+we're also given
+
+18
+00:02:05,821 --> 00:02:11,412
+a vector b with N coefficients
+its entries are denoted bj
+
+19
+00:02:11,412 --> 00:02:16,512
+j going from 1 to N.
+
+20
+00:02:16,512 --> 00:02:21,386
+Those are the data of the problem.
+
+21
+00:02:21,483 --> 00:02:28,057
+And we're looking for x a vector 
+with N entries, denoted xj
+
+22
+00:02:28,172 --> 00:02:34,867
+j going from 1 to N,
+
+23
+00:02:34,985 --> 00:02:41,732
+such that Ax=b.
+
+24
+00:02:41,850 --> 00:02:47,115
+In the book,
+
+25
+00:02:47,280 --> 00:02:51,328
+chapters 4, 5 and 6 are about this problem.
+
+26
+00:02:51,400 --> 00:02:54,919
+In this course we'll only present
+chapters 4 and 5.
+
+27
+00:02:55,056 --> 00:02:59,253
+Those are direct methods.
+
+28
+00:02:59,325 --> 00:03:04,413
+The keywords are : Gaussian elimination,
+
+29
+00:03:04,511 --> 00:03:10,985
+it is a method you already used
+in the linear algebra course,
+
+30
+00:03:11,091 --> 00:03:17,057
+we'll study again this
+ method and another one
+
+31
+00:03:17,162 --> 00:03:23,613
+which is called: LU decomposition
+of a matrix A, thus A=LU,
+
+32
+00:03:23,724 --> 00:03:29,228
+and finally the Choleski decomposition,
+
+33
+00:03:29,416 --> 00:03:35,332
+that is  A=LLt with Lt the transpose of L
+and A is a symmetric positive definite matrix.
+
+34
+00:03:35,435 --> 00:03:40,497
+Why do we call those methods 
+direct methods?
+
+35
+00:03:40,682 --> 00:03:46,167
+It's because the solution of Ax=b is obtained
+
+36
+00:03:46,167 --> 00:03:51,709
+after a finite 
+number of operations.
+
+37
+00:03:51,802 --> 00:03:56,884
+Counting the number of operations
+ is something important
+
+38
+00:03:56,976 --> 00:04:02,621
+because solving a linear
+ system is costly,
+
+39
+00:04:02,714 --> 00:04:08,584
+which means it requires a lot
+of operations,
+
+40
+00:04:08,685 --> 00:04:15,055
+so we have to wait a long
+ time to obtain the solution.
+
+41
+00:04:15,165 --> 00:04:20,997
+So, we must be able to answer the question:
+
+42
+00:04:21,202 --> 00:04:27,573
+how many operations have to be done
+to obtain the solution of the linear system?
+
+43
+00:04:27,784 --> 00:04:33,762
+With direct methods x is obtained
+after a finite number of operations
+
+44
+00:04:33,871 --> 00:04:39,871
+unlike the iterative methods,
+
+45
+00:04:40,075 --> 00:04:46,973
+which is the goal of chapter 6
+
+46
+00:04:46,973 --> 00:04:53,062
+but we won't see this chapter
+in this course.
+
+47
+00:04:53,062 --> 00:04:59,198
+Shortly, what is an iterative method?
+We want to solve Ax=b,
+
+48
+00:04:59,198 --> 00:05:05,116
+we take a starting guess, vector x0,
+
+49
+00:05:05,116 --> 00:05:10,054
+then from x0 we compute 
+a first approximation x1 of x
+
+50
+00:05:10,054 --> 00:05:14,714
+and so on. In general
+
+51
+00:05:14,714 --> 00:05:19,638
+given xn we compute x(n+1)
+
+52
+00:05:19,638 --> 00:05:22,211
+which should be a better
+approximation of x,

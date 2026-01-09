@@ -1,0 +1,114 @@
+1
+00:00:00,012 --> 00:00:06,888
+We'll now explain the 
+following result
+
+2
+00:00:07,007 --> 00:00:13,307
+about the error between f'(x0)
+and its approximation
+
+3
+00:00:13,422 --> 00:00:20,824
+by a backward finite 
+difference formula
+
+4
+00:00:20,943 --> 00:00:27,714
+so (f(x0) - f(x0-h))/h
+
+5
+00:00:27,832 --> 00:00:34,224
+We now state the
+following theorem, 
+
+6
+00:00:34,343 --> 00:00:42,168
+Theorem 2.1 in the case of
+the bacward finite difference formula.
+
+7
+00:00:42,309 --> 00:00:50,456
+For all function f
+and for all x0 in ℝ
+
+8
+00:00:50,596 --> 00:00:58,491
+there is a positive c such that
+ for all h between 0 and 1
+
+9
+00:00:58,624 --> 00:01:04,831
+the error f'(x0) minus
+
+10
+00:01:04,937 --> 00:01:11,713
+its approximation by a backward 
+finite difference formula
+
+11
+00:01:11,819 --> 00:01:17,605
+is as before less than or equal 
+to c*h
+
+12
+00:01:17,726 --> 00:01:25,124
+As before
+
+13
+00:01:25,124 --> 00:01:31,266
+because of the order
+of quantifiers, 
+
+14
+00:01:31,375 --> 00:01:37,009
+c can only depend on f
+and x0 but not h.
+
+15
+00:01:37,102 --> 00:01:42,654
+As before we interpret
+the result as follows :
+
+16
+00:01:42,755 --> 00:01:48,341
+choose a function f, 
+and some x0
+
+17
+00:01:48,439 --> 00:01:53,366
+then the error, f(x0) 
+minus its approximation
+
+18
+00:01:53,732 --> 00:02:02,085
+with the backward finite
+ difference formula
+
+19
+00:02:02,237 --> 00:02:10,828
+is divided by 2
+
+20
+00:02:10,983 --> 00:02:19,329
+or by 10 if h is divided by 10.
+
+21
+00:02:19,464 --> 00:02:27,199
+I leave the proof
+as an exercise
+
+22
+00:02:27,335 --> 00:02:34,900
+it is similar to 
+the previous proof
+
+23
+00:02:35,039 --> 00:02:41,759
+we start by writing
+f(x0-h)=f(x0)-h*f'(x0)+ etc
+
+24
+00:02:41,877 --> 00:02:47,476
+and to conclude we must 
+find the c in the theorem

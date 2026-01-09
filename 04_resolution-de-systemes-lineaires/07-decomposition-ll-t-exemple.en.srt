@@ -1,0 +1,338 @@
+1
+00:00:00,012 --> 00:00:08,122
+Let's study the decomposition LLᵀ
+
+2
+00:00:08,262 --> 00:00:16,270
+with the example of a tridiagonal matrix.
+
+3
+00:00:16,412 --> 00:00:23,808
+So the matrix A
+
+4
+00:00:23,930 --> 00:00:30,087
+is the tridiagonal matrix with 2's 
+on the main diagonal,
+
+5
+00:00:30,204 --> 00:00:37,587
+-1 on the diagonal subdiagonal
+
+6
+00:00:37,708 --> 00:00:43,872
+and -1 on the diagonal superdiagonal.
+
+7
+00:00:43,973 --> 00:00:49,018
+We will first show that this matrix A
+is symmetric and positive definite,
+
+8
+00:00:49,109 --> 00:00:54,105
+we know that
+
+9
+00:00:54,196 --> 00:00:59,122
+ithere is a decomposition LLᵀ,
+
+10
+00:00:59,213 --> 00:01:04,316
+where L is a lower triangular matrix, 
+and consequently Lᵀ is an upper matrix,
+
+11
+00:01:04,406 --> 00:01:09,584
+moreover, the coefficients on the diagonal 
+of L are stricly positive.
+
+12
+00:01:09,672 --> 00:01:15,496
+I will note those entries L1, L2, until LN
+
+13
+00:01:15,606 --> 00:01:24,322
+and so for Lᵀ I will also have
+L1, L2, ..., LN.
+
+14
+00:01:24,473 --> 00:01:33,740
+The matrix L is lower triangular,
+
+15
+00:01:33,890 --> 00:01:40,207
+so there are 0's in the 
+upper triangular part,
+
+16
+00:01:40,312 --> 00:01:46,456
+and so here 0's on the lower
+triangular part of Lᵀ.
+
+17
+00:01:46,561 --> 00:01:52,983
+Actually, the lower part of L
+reduces to a subdiagonal.
+
+18
+00:01:53,092 --> 00:01:59,349
+The subdiagonal of L
+
+19
+00:01:59,465 --> 00:02:06,361
+has coefficients m1, m2, 
+until m(N-1)
+
+20
+00:02:06,479 --> 00:02:13,425
+and so Lᵀ is reduced to a
+superdiagonal m1, m2, 
+
+21
+00:02:13,546 --> 00:02:21,296
+until m(N-1).
+
+22
+00:02:21,296 --> 00:02:33,853
+Here is L(N-1).
+
+23
+00:02:33,853 --> 00:02:43,976
+First of all, let's show 
+that this matrix A
+
+24
+00:02:43,976 --> 00:02:53,624
+is indeed symmetric positive definite.
+
+25
+00:02:53,624 --> 00:03:02,646
+We take any x
+in ℝᴺ
+
+26
+00:03:02,646 --> 00:03:11,137
+and compute xᵀAx,
+
+27
+00:03:11,137 --> 00:03:17,291
+So xᵀ is the vector with entries 
+x1, x2, until xN,
+
+28
+00:03:17,291 --> 00:03:23,499
+laying down.
+
+29
+00:03:23,499 --> 00:03:30,208
+We have the matrix A, 
+with 2 on the diagonal, 
+
+30
+00:03:30,208 --> 00:03:38,572
+-1 on the subdiagonal, 
+-1 on the superdiagonal, 
+
+31
+00:03:38,718 --> 00:03:47,599
+and the vector x, 
+x1, x2, ..., xN.
+
+32
+00:03:47,744 --> 00:03:56,854
+If I do the computation of xᵀAx
+I obtain
+
+33
+00:03:57,012 --> 00:04:06,590
+2*x1² plus
+
+34
+00:04:06,750 --> 00:04:14,558
+2*x2² 
+
+35
+00:04:14,692 --> 00:04:21,556
+donc il y a <i>2x1²</i>,
+
+36
+00:04:21,667 --> 00:04:28,756
+then, 
+
+37
+00:04:28,756 --> 00:04:33,821
+here I have -x1*x2,
+
+38
+00:04:33,919 --> 00:04:39,064
+donc j'ai <i>- x1 x2</i>, et en fait, j'ai
+
+39
+00:04:39,158 --> 00:04:44,666
+-2*x1*x2+2*x2²,
+
+40
+00:04:44,762 --> 00:04:50,313
+-2*x2*x3, 
+
+41
+00:04:50,409 --> 00:04:55,882
++2*x3², until the end,
+
+42
+00:04:55,977 --> 00:05:01,253
+where there is -2*x(N-1)*xN,
+
+43
+00:05:01,343 --> 00:05:06,536
+and the last term will be 2xN².
+
+44
+00:05:06,632 --> 00:05:11,703
+I'd like to show that 
+xᵀAx is nonnegative,
+
+45
+00:05:11,796 --> 00:05:20,449
+so a possibility is to 
+make squares appear,
+
+46
+00:05:20,597 --> 00:05:30,263
+2x1² is x1²+x1²,
+
+47
+00:05:30,419 --> 00:05:40,334
+We have the double product -2*x1*x2,
+
+48
+00:05:40,498 --> 00:05:50,242
+and I have x2²,
+
+49
+00:05:50,406 --> 00:05:58,727
+so I can keep this term, 
+I observe a square,
+
+50
+00:05:58,872 --> 00:06:05,437
+then I'll have x2²-2*x2*x3+x3²,
+
+51
+00:06:05,545 --> 00:06:11,477
+and so on until the last term
+
+52
+00:06:11,585 --> 00:06:18,198
+which will be here
+
+53
+00:06:18,312 --> 00:06:24,820
+x(N-1)²+2*x(N-1)xN+xN², 
+
+54
+00:06:24,932 --> 00:06:31,302
+and again xN².
+
+55
+00:06:31,417 --> 00:06:37,795
+So observe now that
+squares appear,
+
+56
+00:06:37,910 --> 00:06:45,224
+x1²+(x1-x2)²
+
+57
+00:06:45,342 --> 00:06:52,574
++(x2-x3)² + ... etc...
+
+58
+00:06:52,693 --> 00:07:01,117
+(x(N-1)-xN)²+xN².
+
+59
+00:07:01,283 --> 00:07:10,604
+So xᵀAx is indeed a sum of squares, 
+
+60
+00:07:10,772 --> 00:07:21,596
+so this term is nonnegative.
+
+61
+00:07:21,772 --> 00:07:32,501
+Moreover, xᵀAx =0
+
+62
+00:07:32,681 --> 00:07:40,611
+if and only if all those terms are 0, 
+since they are squares.
+
+63
+00:07:40,746 --> 00:07:48,467
+So I'll have x1=0,
+
+64
+00:07:48,595 --> 00:07:56,383
+if x1=0 I'll get x2=0, and 
+so on until I get xN=0.
+
+65
+00:07:56,511 --> 00:08:04,974
+Obviously this matrix is 
+symmetric,
+
+66
+00:08:05,110 --> 00:08:12,959
+so I've shown that
+
+67
+00:08:13,092 --> 00:08:18,786
+this matrix A 
+is sdp.
+
+68
+00:08:18,892 --> 00:08:24,898
+Let's move to the Cholesky decomposition algorithm.
+
+69
+00:08:25,002 --> 00:08:30,801
+I told you that we have to identify
+ the coefficients of A and LLᵀ
+
+70
+00:08:30,907 --> 00:08:36,794
+in the right order, 
+
+71
+00:08:36,887 --> 00:08:41,549
+so I will start with the 
+first column.
+
+72
+00:08:41,634 --> 00:08:45,943
+The entries of the first
+column of A
+
+73
+00:08:46,030 --> 00:08:51,037
+will give me the coefficients of
+the first column of L, 
+
+74
+00:08:51,122 --> 00:08:55,545
+indeed the coefficient 2
+here is the entry 1,1 of the matrix A,
+
+75
+00:08:55,631 --> 00:09:00,923
+I must do the inner produt between 
+the first line and the first column, 
+
+76
+00:09:00,923 --> 00:09:06,478
+so I get 2=L1²,
+
+77
+00:09:06,478 --> 00:09:07,615
+so L1=√2.

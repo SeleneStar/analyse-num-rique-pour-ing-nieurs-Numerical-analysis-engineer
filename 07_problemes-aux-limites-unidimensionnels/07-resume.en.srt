@@ -1,0 +1,133 @@
+1
+00:00:00,012 --> 00:00:05,526
+Now a quick summary of chapter 10.
+
+2
+00:00:05,526 --> 00:00:10,853
+One dimension boundary value problems
+with the finite difference method.
+
+3
+00:00:10,853 --> 00:00:16,226
+I considered the problem of the elastic rope
+
+4
+00:00:16,226 --> 00:00:21,258
+- u''(x) = f(x), where f is
+given force,
+
+5
+00:00:21,258 --> 00:00:26,631
+and u is the displacement of the rope,
+
+6
+00:00:26,631 --> 00:00:29,621
+this for x in the interval [0,1].
+The boundary conditions are
+
+7
+00:00:29,621 --> 00:00:35,557
+u (0) = 0
+
+8
+00:00:35,557 --> 00:00:40,340
+and u(1) = 0.
+
+9
+00:00:40,340 --> 00:00:44,989
+The rope is clamped at both ends. 
+
+10
+00:00:44,989 --> 00:00:49,913
+I presented a finite difference scheme,
+
+11
+00:00:49,913 --> 00:00:54,903
+which was obtained using a
+centered finite difference formula
+
+12
+00:00:54,903 --> 00:00:58,323
+of the second derivative.
+
+13
+00:00:58,323 --> 00:01:03,484
+The scheme can be written:
+
+14
+00:01:03,484 --> 00:01:08,297
+(-u_i-1 +2u_i - u_i+1) / h^2 = f(x_i),
+
+15
+00:01:08,297 --> 00:01:12,962
+for all points x_i uniformly
+distributed on the rope. 
+
+16
+00:01:12,962 --> 00:01:17,677
+Here h is the step size which
+separates two consecutive points.
+
+17
+00:01:17,677 --> 00:01:21,634
+I write the scheme as a linear system,
+
+18
+00:01:21,634 --> 00:01:26,017
+A u = f, with A the tridiagonal matrix
+
+19
+00:01:26,017 --> 00:01:30,367
+with 2 on the diagonal and -1
+above and below the diagonal,
+
+20
+00:01:30,367 --> 00:01:33,077
+with a coefficient 1/h^2 in front
+of this tridiagonal matrix.
+
+21
+00:01:33,077 --> 00:01:38,002
+We have proven that the error is O(h^2),
+
+22
+00:01:38,002 --> 00:01:43,138
+the maximum of the error between u(x_i), 
+
+23
+00:01:43,138 --> 00:01:49,346
+which is the unknown exact solution,
+
+24
+00:01:49,346 --> 00:01:55,777
+and its approximation u_i
+
+25
+00:01:55,777 --> 00:02:02,158
+which can be calculated by computer,
+
+26
+00:02:02,158 --> 00:02:08,382
+this error is in O(h^2),
+
+27
+00:02:08,382 --> 00:02:15,104
+this means that it is divided by 4
+each time h is divided by 2,
+
+28
+00:02:15,104 --> 00:02:20,925
+assuming that the solution u is four times continuously differentiable.
+
+29
+00:02:20,925 --> 00:02:26,923
+I then applied the same method
+to a nonlinear problem
+
+30
+00:02:26,923 --> 00:02:33,300
+a nonlinear toy problem:
+
+31
+00:02:33,300 --> 00:02:38,470
+-u''(x) +x u(x)^3 = f(x).

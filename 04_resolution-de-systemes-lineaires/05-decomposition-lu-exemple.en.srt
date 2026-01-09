@@ -1,0 +1,341 @@
+1
+00:00:00,012 --> 00:00:05,920
+We'll now study the algorithm of 
+LU decomposition
+
+2
+00:00:06,028 --> 00:00:12,012
+with a tridiagonal matrix A.
+
+3
+00:00:12,119 --> 00:00:18,152
+So we start with the tridiagonal
+matrix from before.
+
+4
+00:00:18,260 --> 00:00:26,360
+It is the matrix with 3's on the diagonal,
+
+5
+00:00:26,360 --> 00:00:35,675
+-1 just below the diagonal
+and -2 just above.
+
+6
+00:00:35,675 --> 00:00:44,251
+That's the matrix A.
+
+7
+00:00:44,397 --> 00:00:50,148
+I now want to write it as the 
+product of matrices L and U.
+
+8
+00:00:50,253 --> 00:00:55,603
+The matrix L is a lower 
+triangular matrix,
+
+9
+00:00:55,707 --> 00:01:02,001
+so I'll note L1, L2, ..., LN, 
+the diagonal coefficients.
+
+10
+00:01:02,104 --> 00:01:08,171
+Then the subdiagonal m1, m2, 
+until m(n-1),
+
+11
+00:01:08,274 --> 00:01:13,983
+L is a lower triangular matrix
+
+12
+00:01:13,983 --> 00:01:19,890
+so the upper 
+triangular part is 
+
+13
+00:01:19,988 --> 00:01:25,217
+only contains 0's.
+
+14
+00:01:25,319 --> 00:01:31,029
+Because of this tridiagonal 
+structure on the matrix A, 
+
+15
+00:01:31,129 --> 00:01:36,978
+we have 0's outside
+those 3 diagonals,
+
+16
+00:01:37,083 --> 00:01:44,026
+so this matrix will be 
+lower triangular,
+
+17
+00:01:44,140 --> 00:01:50,882
+with only a main diagonal and a 
+diagonal below.
+
+18
+00:01:51,001 --> 00:01:57,252
+Likewise with the matrix U.
+
+19
+00:01:57,365 --> 00:02:04,063
+We decided that it'll have 1's
+on the diagonal,
+
+20
+00:02:04,185 --> 00:02:12,031
+it is upper triangular
+so only has 0's
+
+21
+00:02:12,158 --> 00:02:19,089
+on the lower triangular part,
+
+22
+00:02:19,218 --> 00:02:26,336
+and this matrix only contains one
+vector above the diagonal.
+
+23
+00:02:26,462 --> 00:02:32,682
+I wrote its entries U1, U2, ..., UN-1
+
+24
+00:02:32,807 --> 00:02:40,780
+and the other entries are 0.
+
+25
+00:02:40,912 --> 00:02:48,322
+As said before I must identify
+ the coefficients of A
+
+26
+00:02:48,462 --> 00:02:56,995
+with the coefficients of the product
+LU in the appropriate order.
+
+27
+00:02:57,137 --> 00:03:04,934
+Here I identify the coefficients
+of the first column of A
+
+28
+00:03:05,065 --> 00:03:12,358
+so the non-zero coefficients
+which are 3 and -1,
+
+29
+00:03:12,483 --> 00:03:19,254
+I will get the coefficients of
+the first column of L.
+
+30
+00:03:19,378 --> 00:03:26,433
+So, 3 equals 
+
+31
+00:03:26,544 --> 00:03:33,407
+the inner product between the 
+first line of L
+
+32
+00:03:33,525 --> 00:03:40,517
+and the first column of U.
+
+33
+00:03:40,641 --> 00:03:47,867
+I simply get L1*1, 
+so L1.
+
+34
+00:03:47,989 --> 00:04:03,919
+Now I have L1.
+
+35
+00:04:04,204 --> 00:04:13,851
+Then -1 equals the inner product
+of the second line of L
+
+36
+00:04:14,002 --> 00:04:20,772
+with the first column of U, 
+it's the coefficients 21.
+
+37
+00:04:20,904 --> 00:04:29,179
+I obtain m1*1=-1
+
+38
+00:04:29,314 --> 00:04:37,033
+So I have m1 and L1.
+
+39
+00:04:37,170 --> 00:04:45,102
+Then I must identify the 
+coefficients of the first line of A
+
+40
+00:04:45,239 --> 00:04:56,142
+with the first line of the product LU
+
+41
+00:04:56,353 --> 00:05:08,403
+and I claim that I'll get the coefficients
+of the first line of U,
+
+42
+00:05:08,618 --> 00:05:13,677
+so here the entry U1.
+
+43
+00:05:13,769 --> 00:05:18,924
+I claim that identifying
+this coefficient
+
+44
+00:05:19,020 --> 00:05:24,201
+I will get that entry.
+
+45
+00:05:24,296 --> 00:05:29,820
+Here, -2 is the first line, 
+second column.
+
+46
+00:05:29,927 --> 00:05:35,800
+I must do the inner product between
+the first line of L
+
+47
+00:05:35,907 --> 00:05:42,593
+and the second column of U
+
+48
+00:05:42,704 --> 00:05:50,316
+and I get -2 = L1*U1,
+
+49
+00:05:50,450 --> 00:05:58,626
+-2 = L1 * U1 
+and I get 
+
+50
+00:05:58,756 --> 00:06:06,952
+U1= 2/L1.
+
+51
+00:06:07,094 --> 00:06:15,344
+Let's continue : 
+
+52
+00:06:15,344 --> 00:06:23,510
+I must identify the coefficients of the second column of A
+
+53
+00:06:23,510 --> 00:06:31,340
+with the corresponding entries 
+in the product LU.
+
+54
+00:06:31,473 --> 00:06:39,489
+I claim that I'll obtain the entries
+of the second column of L.
+
+55
+00:06:39,620 --> 00:06:47,865
+3 is the result of the inner product
+
+56
+00:06:48,017 --> 00:06:57,336
+between the second line 
+and the first column.
+
+57
+00:06:57,503 --> 00:07:07,701
+3= m1*U1+L2*1.
+
+58
+00:07:07,872 --> 00:07:17,980
+I get that L2=3*m1*U1.
+
+59
+00:07:18,150 --> 00:07:27,728
+Let's continue, here the entry -1,
+third line, second column.
+
+60
+00:07:27,900 --> 00:07:37,568
+I do the inner product : 
+
+61
+00:07:37,737 --> 00:07:47,502
+third line and second column, 
+
+62
+00:07:47,674 --> 00:07:57,497
+which will give me -1=m2.
+
+63
+00:07:57,666 --> 00:08:06,841
+So, observe 
+that things repeat
+
+64
+00:08:07,003 --> 00:08:13,608
+since -1=m1, -1=m2,
+
+65
+00:08:13,608 --> 00:08:20,183
+I can compute m2 if 
+we so desire
+
+66
+00:08:20,401 --> 00:08:27,118
+to check that things repeat.
+
+67
+00:08:27,238 --> 00:08:34,455
+If I calculate the coefficient,
+
+68
+00:08:34,693 --> 00:08:41,234
+here the entry -2, 
+
+69
+00:08:41,356 --> 00:08:48,448
+it's the third line, second column,
+
+70
+00:08:48,572 --> 00:08:57,789
+so here the second line, 
+third column, 
+
+71
+00:08:57,939 --> 00:09:08,044
+I'll get -2 = L2*U2,
+
+72
+00:09:08,205 --> 00:09:14,812
+and before I had -2=L1*U1.
+
+73
+00:09:14,926 --> 00:09:21,495
+Now I can write an algorithm.
+
+74
+00:09:21,607 --> 00:09:27,782
+The algorithm will give me the vectors
+
+75
+00:09:27,887 --> 00:09:33,732
+L, N-vector of coefficients Lj, 
+
+76
+00:09:33,857 --> 00:09:35,796
+the vector n, the diagonal 
+of the matrix L,

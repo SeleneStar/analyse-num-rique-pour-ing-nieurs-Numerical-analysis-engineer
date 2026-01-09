@@ -1,0 +1,244 @@
+1
+00:00:00,012 --> 00:00:07,388
+The proof of this
+theorem is very instructive,
+
+2
+00:00:07,512 --> 00:00:15,132
+and we will study it.
+
+3
+00:00:15,257 --> 00:00:22,647
+" Proof "
+
+4
+00:00:22,772 --> 00:00:30,220
+Here is the function g',
+
+5
+00:00:30,347 --> 00:00:37,485
+the graph of g',
+
+6
+00:00:37,607 --> 00:00:44,390
+I know that g'(x bar) is
+smaller than 1 in absolute value,
+
+7
+00:00:44,506 --> 00:00:50,635
+the graph of the function g',
+
+8
+00:00:50,751 --> 00:00:57,513
+I know that in x bar,
+
+9
+00:00:57,625 --> 00:01:03,658
+g'(x bar) is strictly smaller than 1.
+
+10
+00:01:03,773 --> 00:01:10,494
+Since the function g' is continuous,
+
+11
+00:01:10,612 --> 00:01:16,563
+I claim that this function
+g' remains smaller than one
+
+12
+00:01:16,680 --> 00:01:22,655
+in a neighbourhood of x bar,
+
+13
+00:01:22,772 --> 00:01:29,537
+that is, there exists
+a positive epsilon
+
+14
+00:01:29,657 --> 00:01:35,884
+and chi positive
+but strictly smaller than 1,
+
+15
+00:01:35,997 --> 00:01:42,486
+such that for all x
+
+16
+00:01:42,602 --> 00:01:48,771
+between x bar minus epsilon
+and x bar plus epsilon,
+
+17
+00:01:48,877 --> 00:01:55,248
+g'(x) in absolute value
+
+18
+00:01:55,357 --> 00:02:01,213
+is smaller or equal to chi,
+
+19
+00:02:01,322 --> 00:02:07,307
+which is strictly smaller than 1. 
+
+20
+00:02:07,417 --> 00:02:13,305
+I can draw the
+corresponding figure,
+
+21
+00:02:13,305 --> 00:02:18,918
+here is the neighbourhood,
+
+22
+00:02:18,918 --> 00:02:24,982
+here x bar plus epsilon,
+
+23
+00:02:24,982 --> 00:02:31,696
+and this is x bar minus epsilon,
+
+24
+00:02:31,696 --> 00:02:37,887
+in this neighborhood, the function
+is smaller or equal to chi,
+
+25
+00:02:37,887 --> 00:02:44,079
+which is strictly smaller than 1.
+
+26
+00:02:44,190 --> 00:02:50,601
+Choose x0 be in this neighborhood,
+
+27
+00:02:50,716 --> 00:02:56,849
+x bar minus epsilon
+to x bar plus epsilon,
+
+28
+00:02:56,977 --> 00:03:04,016
+here for instance.
+
+29
+00:03:04,144 --> 00:03:11,067
+We can do the following calculation.
+
+30
+00:03:11,193 --> 00:03:18,007
+I want to calculate x bar minus x1,
+
+31
+00:03:18,133 --> 00:03:26,448
+why x bar minus x1, because I want
+to prove that x bar minus x_n+1
+
+32
+00:03:26,448 --> 00:03:33,718
+is smaller or equal than something strictly smaller than 1
+
+33
+00:03:33,718 --> 00:03:40,687
+times x bar minus x_n,
+
+34
+00:03:40,687 --> 00:03:47,200
+therefore I start with x1.
+
+35
+00:03:47,200 --> 00:03:54,981
+Take x bar minus x1, in absolute value,
+
+36
+00:03:54,981 --> 00:04:02,447
+x bar is by definition equal to g(x bar),
+
+37
+00:04:02,447 --> 00:04:09,718
+since it is a fixed point of g,
+
+38
+00:04:09,718 --> 00:04:17,297
+and x1 is equal to g(x0).
+
+39
+00:04:17,297 --> 00:04:24,222
+Now I use the fundamental
+theorem of calculus;
+
+40
+00:04:24,222 --> 00:04:32,087
+well this is equal to the integral
+between x0 and x bar
+
+41
+00:04:32,087 --> 00:04:40,125
+of g'(s) ds.
+
+42
+00:04:40,125 --> 00:04:48,587
+This is smaller or equal to
+the length of the interval,
+
+43
+00:04:48,587 --> 00:04:56,766
+in absolute value,
+
+44
+00:04:56,766 --> 00:05:04,297
+x bar minus x0,
+
+45
+00:05:04,297 --> 00:05:10,620
+times the maximum of g'(s),
+
+46
+00:05:10,620 --> 00:05:16,525
+which is the integrand.
+First I stated that
+
+47
+00:05:16,525 --> 00:05:21,604
+the absolute value of the
+integral is smaller than
+
+48
+00:05:21,604 --> 00:05:27,321
+the integral of the absolute value.
+
+49
+00:05:27,420 --> 00:05:32,690
+I take the integrand g'(s)
+
+50
+00:05:32,792 --> 00:05:38,325
+and search for the maximum 
+
+51
+00:05:38,425 --> 00:05:43,436
+over the interval [x bar,x0].
+
+52
+00:05:43,525 --> 00:05:47,989
+In the figure,
+
+53
+00:05:48,070 --> 00:05:52,524
+here isthe maximum 
+over the interval [x bar,x0].
+
+54
+00:05:52,603 --> 00:05:56,802
+But on this interval,
+
+55
+00:05:56,884 --> 00:06:04,696
+I know that the function
+is smaller or equal to chi;
+
+56
+00:06:04,696 --> 00:06:15,186
+therefore I can state that x bar minus x1
+
+57
+00:06:15,186 --> 00:06:19,151
+is smaller or equal than x bar minus x0

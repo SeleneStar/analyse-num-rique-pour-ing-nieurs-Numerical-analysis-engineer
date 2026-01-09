@@ -1,0 +1,108 @@
+1
+00:00:00,012 --> 00:00:06,162
+Here is a short
+summary of chapter 8.
+
+2
+00:00:06,266 --> 00:00:12,343
+Firstly we considered a zero of a function f,
+
+3
+00:00:12,446 --> 00:00:18,470
+x bar such that f (x bar ) = 0.
+
+4
+00:00:18,576 --> 00:00:24,663
+We wrote this zero as
+a fixed point,
+
+5
+00:00:24,768 --> 00:00:30,833
+x bar, still the same x bar, is such that
+x bar = g(x bar),
+
+6
+00:00:30,935 --> 00:00:35,601
+and we have used the fixed point method
+x_n+1 = g(x_n).
+
+7
+00:00:35,700 --> 00:00:40,212
+We have proven that
+this method converges
+
+8
+00:00:40,291 --> 00:00:44,753
+provided |g'(x bar)|  is smaller than 1, 
+
+9
+00:00:44,832 --> 00:00:49,256
+and provided the initial guess x_0 
+is sufficiently close to x bar. 
+
+10
+00:00:49,336 --> 00:00:53,552
+We can't get rid of this
+second condition,
+
+11
+00:00:53,629 --> 00:00:57,884
+it is restrictive
+
+12
+00:00:57,960 --> 00:01:02,166
+since we do not know x bar,
+
+13
+00:01:02,242 --> 00:01:06,581
+we only know that we must
+start sufficiently close to x bar,
+
+14
+00:01:06,659 --> 00:01:11,539
+which is unknown. 
+
+15
+00:01:11,621 --> 00:01:16,472
+On the other hand, we can
+avoid the condition
+
+16
+00:01:16,557 --> 00:01:21,858
+|g'(x bar)| is smaller than one,
+
+17
+00:01:21,947 --> 00:01:26,914
+using Newton's method:
+
+18
+00:01:27,005 --> 00:01:32,092
+x_n+1 = x_n - f(x_n) / f ' (x_n). 
+
+19
+00:01:32,179 --> 00:01:37,429
+We have proven that Newton's
+method converges
+
+20
+00:01:37,524 --> 00:01:43,877
+if the starting point x_0 is
+sufficiently close to x bar.
+
+21
+00:01:43,987 --> 00:01:50,487
+cette condition reste.
+
+22
+00:01:50,593 --> 00:01:56,589
+Furthermore, we have proven that
+this method converges very quickly
+
+23
+00:01:56,697 --> 00:02:02,509
+if the derivative f'(x bar)
+is different from 0.
+
+24
+00:02:02,709 --> 00:02:05,582
+We have then extended this method

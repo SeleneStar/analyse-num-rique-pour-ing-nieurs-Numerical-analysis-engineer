@@ -1,0 +1,13 @@
+Lets start by a nonlinear equation. The problem we wish to
+solve is the following: Let f be a  continuous function defined from R to R, we are searching for x_bar such that f(x_bar) is equal to 0. Here is the graph of the function f
+in the x-y plane: y is equal to f(x). I search x_bar such that
+f(x_bar) is equal to 0. We say that x_bar is the
+zero of the function f, I will write the problem
+in another equivalent way: that is I seek x_bar, the same x_bar as this one,
+such that x_bar = g(x_bar). In this case we say that x_bar
+is a fixed point of the function g. I draw the graph of the function g in the x-y plane. You see here the first bisectrix, and here the graph of the function g, and I seek x_bar such that x_bar is equal to g(x_bar). How to get from the function f
+to the function g? Well, for example, we define g(x) equal to x minus f(x), so that when I evaluate
+this function in x_bar, I get g(x_bar) equal to x_bar minus
+f(x_bar) which is null. I could also define g(x) equal to x minus alpha times f(x) for any non-zero alpha. Well in this case, like previously, x_bar is a zero of f(x) if and only if x_bar is a fixed point of g. In the case of Newton's method
+we can observe that, and this will be done later on, that alpha is nothing but 1 over the derivative of f. The method I suggest to find x_bar a fixed point of g
+is the following.

@@ -1,0 +1,128 @@
+1
+00:00:00,012 --> 00:00:07,310
+I remind you that g is a
+given, continuous, function,
+
+2
+00:00:07,433 --> 00:00:14,514
+and that I search x_bar which is a fixed point of g,
+hence x_bar = g(x_bar).
+
+3
+00:00:14,636 --> 00:00:21,659
+The method is the following:
+
+4
+00:00:21,783 --> 00:00:28,496
+we give ourselves x_0
+and then for n=0,1,2 ...
+
+5
+00:00:28,618 --> 00:00:35,226
+we calculate x_n+1 from x_n
+simply by setting x_n+1 equal to g(x_n).
+
+6
+00:00:35,347 --> 00:00:41,716
+The question is:
+
+7
+00:00:41,827 --> 00:00:47,959
+does the sequence x_n converge?
+
+8
+00:00:48,072 --> 00:00:54,562
+If it does converge, and since the
+function g is continuous,
+
+9
+00:00:54,672 --> 00:01:01,421
+then it converges towards x_bar such
+that g(x_bar) is equal to 0.
+
+10
+00:01:01,532 --> 00:01:07,592
+I suggest a little
+graphical illustration:
+
+11
+00:01:08,012 --> 00:01:16,263
+I choose a function g which
+has the following aspect.
+
+12
+00:01:16,417 --> 00:01:25,282
+So here is the x-y plane,
+
+13
+00:01:25,429 --> 00:01:34,186
+the first bisectrix,
+
+14
+00:01:34,333 --> 00:01:45,670
+and the function g, which has
+two fixed points.
+
+15
+00:01:45,670 --> 00:01:55,670
+Here is the graph of
+the function g.
+
+16
+00:01:55,670 --> 00:02:05,539
+There exist two x_bar such
+that x_bar = g(x_bar).
+
+17
+00:02:05,539 --> 00:02:15,125
+The first is located here, I'll denote it x_1 bar,
+
+18
+00:02:15,125 --> 00:02:22,851
+the second is found here, denoted x_2 bar. 
+
+19
+00:02:22,851 --> 00:02:29,241
+I therefore have x_i bar equal
+to g(x_i bar) for i=1,2.
+
+20
+00:02:29,241 --> 00:02:36,235
+I start from a point x_0
+which is smaller than x_2 bar.
+
+21
+00:02:36,235 --> 00:02:43,076
+it is even between x_1 bar and x_2 bar,
+
+22
+00:02:43,076 --> 00:02:51,140
+so if x_0 is strictly smaller
+than x_2 bar, what happens?
+
+23
+00:02:51,140 --> 00:03:00,338
+I calculate x_1, here
+
+24
+00:03:00,338 --> 00:03:09,449
+x_1 equal to g(x_0),
+
+25
+00:03:09,449 --> 00:03:19,427
+I report x_1 on the x axis,
+
+26
+00:03:19,427 --> 00:03:28,479
+I calculate afterwards x_2
+equal to g(x_1),
+
+27
+00:03:28,479 --> 00:03:38,149
+again I report the new
+value on the x axis.
+
+28
+00:03:38,149 --> 00:03:39,703
+We observe that the
+sequence converges

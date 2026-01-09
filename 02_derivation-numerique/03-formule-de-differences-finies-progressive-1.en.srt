@@ -1,0 +1,212 @@
+1
+00:00:00,012 --> 00:00:05,888
+We'll now clarify the 
+mathematical point of view.
+
+2
+00:00:05,994 --> 00:00:11,082
+We want to show that the error
+between the derivative f'(x0)
+
+3
+00:00:11,184 --> 00:00:16,963
+and its approximation by a 
+forward finite difference formula
+
+4
+00:00:17,066 --> 00:00:25,318
+is of order 1 in h.
+
+5
+00:00:25,458 --> 00:00:33,187
+Let f be a function from ℝ to ℝ
+
+6
+00:00:33,326 --> 00:00:41,626
+twice continuously differentiable.
+
+7
+00:00:41,778 --> 00:00:50,471
+Take x0 in ℝ
+
+8
+00:00:50,631 --> 00:00:59,348
+and take a fixed positive h.
+
+9
+00:00:59,509 --> 00:01:10,050
+The Taylor expansion of f at x0 yields
+the following equality
+
+10
+00:01:10,217 --> 00:01:19,787
+f(x0+h)=f(x0)+h*f'(x0)+h^2/2*f''(ξ) 
+
+11
+00:01:19,963 --> 00:01:26,858
+so we add h times the first derivative 
+to f(x0)
+
+12
+00:01:26,979 --> 00:01:34,285
+plus the square of the increment, h^2
+over factorial of 2. so 2
+
+13
+00:01:34,409 --> 00:01:41,802
+times f'' at a certain point ξ.
+
+14
+00:01:41,934 --> 00:01:51,332
+ξ is an indermediate point, 
+between x0 and x0+h.
+
+15
+00:01:51,482 --> 00:02:00,844
+From this equality we can
+ easily deduce that
+
+16
+00:02:00,994 --> 00:02:08,966
+f'(x0) minus
+
+17
+00:02:09,099 --> 00:02:16,858
+f(x0+h)-f(x0)
+
+18
+00:02:16,858 --> 00:02:22,985
+ over h
+
+19
+00:02:22,985 --> 00:02:29,586
+which is
+
+20
+00:02:29,586 --> 00:02:35,749
+the approximation by the 
+forward finite difference formula
+
+21
+00:02:35,749 --> 00:02:41,755
+this is equal to 
+
+22
+00:02:41,755 --> 00:02:48,904
+h^2/2 times the absolute value of f'(ξ)
+
+23
+00:02:48,904 --> 00:02:57,250
+Now let's state a mathematical
+theorem
+
+24
+00:02:57,250 --> 00:03:06,258
+it is Theorem 2.2 of the book.
+
+25
+00:03:06,258 --> 00:03:14,202
+I claim that
+
+26
+00:03:14,202 --> 00:03:23,409
+for every function f, 
+twice continuously diferentiable
+
+27
+00:03:23,409 --> 00:03:31,379
+for all x0 in ℝ
+
+28
+00:03:31,379 --> 00:03:39,302
+there is a positive C
+
+29
+00:03:39,302 --> 00:03:46,233
+such that for all h positive
+less than or equal to 1
+
+30
+00:03:46,358 --> 00:03:52,318
+we get that the error, 
+so f'(x0) minus
+
+31
+00:03:52,318 --> 00:04:01,866
+ its approximation by the forward
+finite difference formula
+
+32
+00:04:01,866 --> 00:04:12,115
+f(x0+h)-f(x0) divided by h.
+
+33
+00:04:12,115 --> 00:04:21,078
+This quantity is less than C*h
+
+34
+00:04:21,078 --> 00:04:30,789
+Remark that
+
+35
+00:04:30,789 --> 00:04:39,056
+according to the theorem
+
+36
+00:04:39,056 --> 00:04:46,072
+for all f and for all x0 there
+is a constant C,
+
+37
+00:04:46,072 --> 00:04:52,003
+C depends only from what's before, 
+that is f and x0
+
+38
+00:04:52,003 --> 00:04:57,263
+but C does not depend on 
+what follows, so h
+
+39
+00:04:57,368 --> 00:05:03,444
+hence C may depend on f and x0
+but not on h.
+
+40
+00:05:03,549 --> 00:05:10,844
+The numerical interpretation
+that we'll see is 
+
+41
+00:05:10,975 --> 00:05:18,829
+the following:
+
+42
+00:05:18,961 --> 00:05:26,176
+Choose a function f
+
+43
+00:05:26,304 --> 00:05:34,025
+and a point x0
+
+44
+00:05:34,025 --> 00:05:41,848
+and observe the error
+
+45
+00:05:41,848 --> 00:05:49,485
+so that quantity.
+
+46
+00:05:49,485 --> 00:05:56,732
+and let h vary.
+
+47
+00:05:56,732 --> 00:06:04,074
+I claim that the error
+is divided by 2
+
+48
+00:06:04,074 --> 00:06:07,952
+every time h is 
+divided by 2.

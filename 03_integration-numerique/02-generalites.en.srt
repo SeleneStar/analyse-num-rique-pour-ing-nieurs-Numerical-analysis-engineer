@@ -1,0 +1,129 @@
+1
+00:00:00,012 --> 00:00:08,298
+The problem we want to solve
+is the following:
+
+2
+00:00:08,436 --> 00:00:16,388
+for a given function f defined
+on the interval [a,b],
+
+3
+00:00:16,524 --> 00:00:24,886
+we want to numerically approximate 
+
+4
+00:00:25,023 --> 00:00:31,693
+the integral between a
+and b of f(x) dx.
+
+5
+00:00:31,820 --> 00:00:39,356
+If a draw a figure, given the x axis
+and the interval [a,b],
+
+6
+00:00:39,481 --> 00:00:46,025
+the graph of the function f,
+
+7
+00:00:46,137 --> 00:00:51,932
+and I am searching for the area
+between the x axis 
+
+8
+00:00:52,027 --> 00:00:57,626
+and the curve f.
+
+9
+00:00:57,727 --> 00:01:04,080
+Firstly I divide the interval [a,b]
+into sub-intervals
+
+10
+00:01:04,198 --> 00:01:09,992
+of equal length. 
+
+11
+00:01:10,212 --> 00:01:16,668
+Here I have the first point,
+which I name x0,
+
+12
+00:01:16,781 --> 00:01:23,489
+the last point is xn and between them
+you have the points x1, x2 and so on
+
+13
+00:01:23,614 --> 00:01:31,560
+and in the middle you have the
+nodes x_i followed by x_i+1.
+
+14
+00:01:31,709 --> 00:01:40,540
+All these points are separated by a
+parameter, a distance which I will name h. 
+
+15
+00:01:40,540 --> 00:01:47,901
+So we have N the number of
+sub-intervals
+
+16
+00:01:47,901 --> 00:01:54,401
+which should be large,
+
+17
+00:01:54,519 --> 00:02:02,466
+h the distance between two
+consecutive points 
+
+18
+00:02:02,602 --> 00:02:14,206
+equal to (b-a)/N which should be small
+
+19
+00:02:14,412 --> 00:02:28,017
+and the nodes x_i equal to
+a plus i times h
+
+20
+00:02:28,480 --> 00:02:36,571
+for i between 0 up to N.
+
+21
+00:02:36,717 --> 00:02:43,329
+Hence the integral between a and b
+of f(x) dx
+
+22
+00:02:43,453 --> 00:02:50,044
+is nothing but the sum over all the
+sub-intervals from 0 to N-1,
+
+23
+00:02:50,164 --> 00:02:57,454
+of the integrals between
+x_i and x_i+1 of f(x) dx.
+
+24
+00:02:57,454 --> 00:03:03,925
+Now I will do a change of variable
+
+25
+00:03:04,040 --> 00:03:10,571
+which will take me from
+[x_i,x_i+1] to [-1,1]
+
+26
+00:03:10,687 --> 00:03:17,168
+and the variable is now t.
+
+27
+00:03:17,284 --> 00:03:27,671
+Hence I decide that
+
+28
+00:03:27,988 --> 00:03:36,714
+x is equal to xi + h times t+1
+divided by 2,

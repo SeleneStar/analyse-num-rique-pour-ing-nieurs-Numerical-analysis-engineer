@@ -1,0 +1,401 @@
+1
+00:00:00,012 --> 00:00:06,305
+Let's now go to 
+chapter 5 of the book :
+
+2
+00:00:06,409 --> 00:00:12,044
+LU decomposition, 
+Choleski decomposition.
+
+3
+00:00:12,153 --> 00:00:18,589
+I want to solve the linear system 
+Ax=b,
+
+4
+00:00:18,700 --> 00:00:25,046
+I will decompose the matrix A
+(NxN matrix),
+
+5
+00:00:25,158 --> 00:00:31,051
+as a product of a matrix L
+and a matrix U.
+
+6
+00:00:31,163 --> 00:00:36,961
+All those matrices are NxN matrices.
+
+7
+00:00:37,068 --> 00:00:42,802
+The matrix A has as entries
+a11 on the first row,
+
+8
+00:00:42,802 --> 00:00:48,289
+...a1N first row, last column,
+
+9
+00:00:48,289 --> 00:00:53,607
+here the first column ends at aN1
+
+10
+00:00:53,697 --> 00:00:59,297
+and here is the last entry aNN,
+
+11
+00:00:59,387 --> 00:01:05,571
+that's our matrix A.
+
+12
+00:01:05,680 --> 00:01:17,013
+As for matrices L and U: 
+we already talked about the matrix U,
+
+13
+00:01:17,202 --> 00:01:25,017
+it is an 
+
+14
+00:01:25,152 --> 00:01:31,611
+upper triangular matrix
+
+15
+00:01:31,727 --> 00:01:39,548
+and we decided before 
+
+16
+00:01:39,680 --> 00:01:48,470
+that we'll want 1's on the
+diagonal,
+
+17
+00:01:48,623 --> 00:01:56,518
+0 in the lower triangular part.
+
+18
+00:01:56,647 --> 00:02:01,063
+Here we have the entries 
+u12 and u1N
+
+19
+00:02:01,147 --> 00:02:05,778
+until u(N-1,N)
+
+20
+00:02:05,867 --> 00:02:10,619
+The matrix L is a lower triangular 
+matrix (or just lower matrix).
+
+21
+00:02:10,707 --> 00:02:15,789
+So the upper triangular part 
+only contains 0,
+
+22
+00:02:15,879 --> 00:02:21,505
+and here I have the coefficients
+L11, L22 until LNN here
+
+23
+00:02:21,601 --> 00:02:26,643
+with here the entry LN1,
+last line first column.
+
+24
+00:02:26,737 --> 00:02:33,961
+Thus we know A
+
+25
+00:02:33,961 --> 00:02:41,783
+and the goal is to find the
+matrices L and U,
+
+26
+00:02:41,783 --> 00:02:49,572
+upper and lower triangular matrices,
+
+27
+00:02:49,572 --> 00:02:56,479
+such that A=LU.
+
+28
+00:02:56,479 --> 00:03:02,865
+Again, we're given the matrix A
+
+29
+00:03:02,865 --> 00:03:08,091
+and what we're looking
+for the matrices L and U
+
+30
+00:03:08,199 --> 00:03:14,597
+such that A=LU.
+
+31
+00:03:14,704 --> 00:03:19,628
+If we do such an operation,
+
+32
+00:03:19,717 --> 00:03:24,762
+then it is easy to solve a
+linear system with A as a matrix. Why? 
+
+33
+00:03:24,853 --> 00:03:30,169
+Recall that we want to solve 
+the linear system Ax=b.
+
+34
+00:03:30,261 --> 00:03:35,582
+We have A = LU,
+
+35
+00:03:35,684 --> 00:03:41,894
+so we must solve LUx=b,
+
+36
+00:03:41,999 --> 00:03:48,204
+and we will split 
+this linear system into 2.
+
+37
+00:03:48,314 --> 00:03:54,526
+Let y=Ux,
+
+38
+00:03:54,638 --> 00:04:00,377
+I must solve Ly=b
+which is easy : 
+
+39
+00:04:00,481 --> 00:04:06,138
+recall that L is a lower triangular
+matrix
+
+40
+00:04:06,246 --> 00:04:12,252
+so when I solve Ly=b, 
+
+41
+00:04:12,356 --> 00:04:23,046
+I will start from the top.
+
+42
+00:04:23,217 --> 00:04:33,772
+I have L11*y1=b1 then I will 
+compute y2 and so on until the bottom,
+
+43
+00:04:33,953 --> 00:04:40,737
+so solving Ly=b when
+L is lower triangular
+
+44
+00:04:40,856 --> 00:04:46,749
+is an easy task.
+
+45
+00:04:46,868 --> 00:04:53,644
+Once I found y, I must
+solve Ux=y.
+
+46
+00:04:53,764 --> 00:05:02,843
+I now know y since 
+I solved Ly=b,
+
+47
+00:05:02,986 --> 00:05:11,318
+so solving Ux=y
+is also a simple task,
+
+48
+00:05:11,463 --> 00:05:18,442
+we saw that earlier ; 
+
+49
+00:05:18,442 --> 00:05:24,331
+We have U an upper 
+triangular matrix,
+
+50
+00:05:24,447 --> 00:05:31,104
+here we have 0's and 
+here 1's on the diagonal,
+
+51
+00:05:31,223 --> 00:05:37,121
+and so we know the vector y,
+
+52
+00:05:37,232 --> 00:05:43,218
+since we solved Ly=b
+
+53
+00:05:43,319 --> 00:05:48,603
+and now we must solve 
+Ux=y,
+
+54
+00:05:48,707 --> 00:05:54,384
+and now we'll start from the bottom,
+
+55
+00:05:54,489 --> 00:06:01,296
+we have xN=yN and so on
+up to the top.
+
+56
+00:06:01,417 --> 00:06:10,326
+The question we have now
+
+57
+00:06:10,326 --> 00:06:18,018
+is how to find the coefficients
+of L and U? 
+
+58
+00:06:18,155 --> 00:06:25,354
+It is quite simple, to find
+ the coefficients of L and U.
+
+59
+00:06:25,478 --> 00:06:32,706
+We identify the coefficients
+of the matrix A,
+
+60
+00:06:32,833 --> 00:06:42,963
+with the coefficients of the 
+product LU in the appropriate order.
+
+61
+00:06:43,133 --> 00:06:53,558
+To know the coefficients 
+of matrices L and U,
+
+62
+00:06:53,739 --> 00:07:02,255
+we identify the entries of the matrix A
+and the matrix LU in the following order.
+
+63
+00:07:02,405 --> 00:07:10,947
+What we need to remember, is the order
+in which we identify these coefficients.
+
+64
+00:07:11,088 --> 00:07:17,728
+The first step is as follows :
+
+65
+00:07:17,852 --> 00:07:24,455
+We identify the entries 
+of the first column of A and LU.
+
+66
+00:07:24,567 --> 00:07:30,958
+Here is the first line of A.
+
+67
+00:07:31,067 --> 00:07:37,367
+If I identify coefficients of the 
+first column of A
+
+68
+00:07:37,477 --> 00:07:43,278
+with the coefficients of the 
+first column of the product LU,
+
+69
+00:07:43,388 --> 00:07:49,287
+I claim that we get 
+the entries
+
+70
+00:07:49,389 --> 00:07:55,473
+of the first column of 
+the matrix L here.
+
+71
+00:07:55,576 --> 00:08:02,652
+Indeed, let's do an example 
+with the first coefficient,
+
+72
+00:08:02,777 --> 00:08:11,031
+we have the coefficient A11, 
+which is the product of the first line of L
+
+73
+00:08:11,167 --> 00:08:19,054
+with the first column of U.
+
+74
+00:08:19,190 --> 00:08:25,756
+Observe that when I do the product of 
+the first line of L with the first column of U
+
+75
+00:08:25,863 --> 00:08:32,052
+I must do the inner product
+of this line with that column,
+
+76
+00:08:32,160 --> 00:08:38,406
+I simply obtain L11 * 1
+
+77
+00:08:38,517 --> 00:08:44,813
+so I can write 
+A11=L11 * 1,
+
+78
+00:08:44,931 --> 00:08:52,603
+so I found L11.
+
+79
+00:08:52,603 --> 00:09:00,899
+I can now find L12.
+
+80
+00:09:01,047 --> 00:09:09,326
+Here I have A12.
+
+81
+00:09:09,474 --> 00:09:18,385
+I must do the inner product
+between the second line of L
+
+82
+00:09:18,385 --> 00:09:26,303
+and still the first column of U.
+
+83
+00:09:26,303 --> 00:09:31,793
+So here I have the coefficients
+
+84
+00:09:31,793 --> 00:09:36,530
+A21, here is L21, 
+so when I calculate
+
+85
+00:09:36,530 --> 00:09:41,291
+I get A21 = L21 * 1.
+
+86
+00:09:41,291 --> 00:09:45,712
+So A21 = L21 * 1 
+and so on.
+
+87
+00:09:45,804 --> 00:09:53,047
+So if I identify the coefficients
+of the first column of A
+
+88
+00:09:53,170 --> 00:09:56,186
+and the first column of LU,

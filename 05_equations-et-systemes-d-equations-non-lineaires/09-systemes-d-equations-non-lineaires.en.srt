@@ -1,0 +1,338 @@
+1
+00:00:00,012 --> 00:00:07,050
+Now I wish to extend Newton's method
+
+2
+00:00:07,171 --> 00:00:13,805
+to non linear systems of equations. 
+
+3
+00:00:13,922 --> 00:00:20,730
+The problem I wish to
+solve is the following:
+
+4
+00:00:20,848 --> 00:00:26,762
+I search x in R^N,
+
+5
+00:00:26,883 --> 00:00:34,438
+where x is a vector with n
+components x1, x2, ... xN such that
+
+6
+00:00:34,562 --> 00:00:42,798
+the vector f of x is equal to 0. 
+
+7
+00:00:42,937 --> 00:00:51,368
+Here x is a vector with N
+components x1, x2, ... xN
+
+8
+00:00:51,512 --> 00:01:00,197
+and f a function of R^N to R^N
+
+9
+00:01:00,337 --> 00:01:09,150
+which returns for x a vector f ( x );
+
+10
+00:01:09,297 --> 00:01:19,082
+the first component of f(x)
+is an application f1
+
+11
+00:01:19,247 --> 00:01:27,920
+which depends on x, that is x1, x2, ... xN,
+
+12
+00:01:28,082 --> 00:01:37,578
+the second component 
+f2 depends on x1, x2, ... xN
+
+13
+00:01:37,737 --> 00:01:47,382
+and so on up to the last component
+fN which is a function of x1, x2, ... xN.
+
+14
+00:01:47,555 --> 00:01:57,614
+An example for N equal to 2:
+
+15
+00:01:57,783 --> 00:02:08,530
+I search the couple (x1, x2) such that
+
+16
+00:02:08,696 --> 00:02:18,397
+2 x1 - x2 + exp(x1) = 0 and
+-x1 + 2 x2 + exp(x2) = 0. 
+
+17
+00:02:18,563 --> 00:02:26,325
+In this case the vector x,
+
+18
+00:02:26,470 --> 00:02:34,999
+is of course the vector
+of components (x1, x2)
+
+19
+00:02:35,147 --> 00:02:43,247
+and f(x) is f1 which depends on x1 and x2,
+and f2 also depends on x1 and x2. 
+
+20
+00:02:43,391 --> 00:02:51,274
+f1 is the first line of the equation,
+it is 2 x1 - x2 + exp(x1)
+
+21
+00:02:51,411 --> 00:02:57,146
+the first equation,
+
+22
+00:02:57,255 --> 00:03:03,172
+and the second line
+f2 is - x1 + 2 x2 + exp(x2). 
+
+23
+00:03:03,281 --> 00:03:09,225
+How to write Newton's method?
+
+24
+00:03:09,341 --> 00:03:15,096
+Lets re-write the method for the case N=1,
+the equation for one unknown. 
+
+25
+00:03:15,201 --> 00:03:21,392
+We wrote x_n+1 = x_n - f(x_n) / f ' (x_n).
+
+26
+00:03:21,500 --> 00:03:29,456
+Here f is a function depending
+on one variable x and its derivative is f '(x).
+
+27
+00:03:29,456 --> 00:03:36,912
+Now, for N larger than 1,
+we have to deal with a function f
+
+28
+00:03:36,912 --> 00:03:45,239
+which has first component a function 
+f1 of N variables, so as f2 to fN.
+
+29
+00:03:45,239 --> 00:03:53,351
+I can compute the partial derivatives df1 / dx1,
+df1 / dx2, df1 / dxN and df2 / dx1
+
+30
+00:03:53,351 --> 00:04:01,840
+and so on up to dfN / dxN. 
+
+31
+00:04:01,840 --> 00:04:10,278
+There are N times N derivatives
+
+32
+00:04:10,278 --> 00:04:18,811
+which can be computed from f(x).
+
+33
+00:04:18,811 --> 00:04:27,164
+I can put these N times N derivatives
+in what I shall denote as Df(x)
+
+34
+00:04:27,164 --> 00:04:35,801
+which is the N times N matrix, 
+N rows and N columns,
+
+35
+00:04:35,801 --> 00:04:43,745
+which I call the jacobian matrix. 
+
+36
+00:04:43,745 --> 00:04:51,127
+Df in any point x is
+the matrix containing
+
+37
+00:04:51,268 --> 00:04:59,428
+all the possible derivatives,
+
+38
+00:04:59,565 --> 00:05:07,126
+the first is df1 / dx1 evaluated at
+(x1, x2, ... xn), that is the vector x,
+
+39
+00:05:07,266 --> 00:05:13,732
+next df1 / dx2 evaluated in x, this
+up to df1 / dxN evaluated in x.
+
+40
+00:05:13,838 --> 00:05:20,175
+These are all the possible
+derivatives from this function f1
+
+41
+00:05:20,285 --> 00:05:25,708
+which depends on (x1, x2, ... xn). 
+
+42
+00:05:25,820 --> 00:05:31,809
+I can do the same
+for the second function f2,
+
+43
+00:05:31,916 --> 00:05:37,333
+df2 / dx1 evaluated in x df2 / dx2
+up to df2 / dxN,
+
+44
+00:05:37,443 --> 00:05:45,127
+and I can do the same thing 
+untill the last function fN
+
+45
+00:05:45,251 --> 00:05:52,392
+dfN / dx1, dfN / dx2,
+
+46
+00:05:52,529 --> 00:06:00,262
+up to dfN / dxN which is the derivative of
+fN with respect to the last variable xN.
+
+47
+00:06:00,400 --> 00:06:08,626
+This is a matrix N times N,
+
+48
+00:06:08,756 --> 00:06:16,926
+when N = 2,
+
+49
+00:06:17,062 --> 00:06:24,752
+for the example I considered here,
+
+50
+00:06:24,886 --> 00:06:31,650
+I have f(x), here the expression : 
+( f1 (x1, x2) , f2 (x1 , x2) ) 
+
+51
+00:06:31,782 --> 00:06:39,614
+and I can compute four derivatives,
+
+52
+00:06:39,747 --> 00:06:47,737
+that I place in the 2 times 2 matrix Df(x).
+
+53
+00:06:48,012 --> 00:06:54,286
+I differentiate the first
+line with respect to x1,
+
+54
+00:06:54,397 --> 00:07:00,814
+I get 2 + exp(x1),
+
+55
+00:07:00,927 --> 00:07:07,422
+by differentiating  the  first
+line with respect to x2 I  get -1,
+
+56
+00:07:07,532 --> 00:07:12,709
+and on, I differentiate the second line,
+I obtain -1 and 2 + exp(x2).
+
+57
+00:07:12,822 --> 00:07:19,070
+I can therefore compute 
+the jacobian matrix Df(x).
+
+58
+00:07:19,182 --> 00:07:25,146
+of the function f evaluated in point x.
+
+59
+00:07:25,262 --> 00:07:31,972
+Lets come back to
+Newton's method.
+
+60
+00:07:32,087 --> 00:07:38,670
+I said for the case N equal to 1,
+
+61
+00:07:38,787 --> 00:07:44,742
+I can write the Newton's method
+in a slightly different way,
+
+62
+00:07:44,862 --> 00:07:51,220
+I can write f ' (x^n) times (x^n - x^n+1)
+equal to f(x^n)
+
+63
+00:07:51,337 --> 00:07:58,059
+which is an alternative formulation.
+
+64
+00:07:58,176 --> 00:08:05,601
+In the general case, any N,
+N equations with N unknowns,
+
+65
+00:08:05,722 --> 00:08:13,018
+instead of f ' (x^n) I must use the jacobian
+matrix evaluated in x^n.
+
+66
+00:08:13,143 --> 00:08:19,923
+Here the vector x^n is the vector with N
+components x1^n, x2^n, .. xN^n.
+
+67
+00:08:20,053 --> 00:08:27,198
+Of course I start from x^0, which is
+x1^0, x2^0, ... up to xN^0.
+
+68
+00:08:27,318 --> 00:08:35,378
+Let's return to the formulation, here I 
+have the derivative times the increment.
+
+69
+00:08:35,512 --> 00:08:43,970
+Note here that the index corresponding
+to the Newton iteration, n, is a superscript.
+
+70
+00:08:44,112 --> 00:08:51,340
+unlike previously where it
+was a lowerscript,
+
+71
+00:08:51,476 --> 00:08:57,669
+the lower index being
+reserved for the components. of the vector.
+
+72
+00:08:57,774 --> 00:09:03,736
+So Df(x^n) * (x^n - x^(n+1) ) = f(x^n).
+
+73
+00:09:03,839 --> 00:09:09,110
+You have here a matrix, a vector and here a vector. 
+
+74
+00:09:09,213 --> 00:09:10,025
+So a matrix N times N multiplied by
+a N components vector

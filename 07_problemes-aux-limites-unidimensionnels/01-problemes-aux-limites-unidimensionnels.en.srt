@@ -1,0 +1,31 @@
+1
+00:00:00,012 --> 00:00:06,457
+Welcome to chapter 10:
+one dimensional boundary value problems.
+
+2
+00:00:06,457 --> 00:00:12,247
+The topics I will
+cover are the following:
+
+3
+00:00:12,247 --> 00:00:18,044
+I will firstly introduce a model problem.
+
+4
+00:00:18,044 --> 00:00:23,046
+This is paragraph 10.1 in the book.
+
+5
+00:00:23,046 --> 00:00:27,866
+Then I shall talk about the
+finite difference method,
+
+6
+00:00:27,866 --> 00:00:33,080
+which shall be used to approximate
+the solution to the problem. 
+
+7
+00:00:33,080 --> 00:00:36,263
+I will also consider a non linear problem,

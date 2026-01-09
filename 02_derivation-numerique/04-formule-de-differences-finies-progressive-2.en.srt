@@ -1,0 +1,97 @@
+1
+00:00:00,012 --> 00:00:05,569
+We've shown that the error
+between f'(x0)
+
+2
+00:00:05,667 --> 00:00:11,517
+and the forward finite difference formula
+is of order 1 in h,
+
+3
+00:00:11,517 --> 00:00:19,977
+This is the theorem
+that we just shown.
+
+4
+00:00:19,977 --> 00:00:27,272
+We'll now check numerically 
+this prediction.
+
+5
+00:00:27,272 --> 00:00:34,606
+Let's choose a function f,
+
+6
+00:00:34,606 --> 00:00:40,927
+for example the sinus function.
+
+7
+00:00:40,927 --> 00:00:46,512
+Also take x0 = 1 and 
+let's write a program
+
+8
+00:00:46,512 --> 00:00:52,192
+that computes (f(x0-h)-f(x0))/h
+
+9
+00:00:52,192 --> 00:00:57,770
+and calculates the error, that is
+the difference with f'(x0)
+
+10
+00:00:57,770 --> 00:01:02,831
+We used that program for
+to get the error for
+
+11
+00:01:02,831 --> 00:01:07,900
+some values of h.
+
+12
+00:01:07,900 --> 00:01:13,083
+So for h= 10^(-1) the error is
+4.3*10^(-2).
+
+13
+00:01:13,083 --> 00:01:18,178
+If I divide h by 10, 
+the error is divided by 10.
+
+14
+00:01:18,178 --> 00:01:23,211
+If I divide again h by 10, 
+the error is divided by 10 again,
+
+15
+00:01:23,211 --> 00:01:28,401
+and so on until 10^(-7).
+
+16
+00:01:28,401 --> 00:01:33,548
+With h=10^(-7) the error is 4.3*10^(-8),
+
+17
+00:01:33,548 --> 00:01:39,157
+so it has been divided by 
+10 at each step.
+
+18
+00:01:39,157 --> 00:01:46,567
+But if I take h=10^(-9)
+
+19
+00:01:46,567 --> 00:01:55,384
+I observe that the error increases, 
+goes from 4.3 to 5.3 times 10^(-8).
+
+20
+00:01:55,384 --> 00:02:03,425
+And for h=10^(-11) 
+the error increases again.
+
+21
+00:02:03,425 --> 00:02:04,381
+What we observe here is the 
+effect of the truncation error,

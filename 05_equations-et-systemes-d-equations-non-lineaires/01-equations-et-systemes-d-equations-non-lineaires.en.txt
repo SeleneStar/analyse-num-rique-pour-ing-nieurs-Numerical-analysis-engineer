@@ -1,0 +1,2 @@
+Hello ! Today we will discuss
+chapter 8 of the book and we will solve numerically nonlinear systems of equations. We will start with a nonlinear equation. We shall introduce fixed point iterations followed by the method of choice,

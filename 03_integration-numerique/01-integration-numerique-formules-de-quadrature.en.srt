@@ -1,0 +1,48 @@
+1
+00:00:00,012 --> 00:00:05,023
+Hello and welcome to chapter 3:
+
+2
+00:00:05,201 --> 00:00:10,799
+"Numerical integration and
+quadrature formulas"
+
+3
+00:00:10,973 --> 00:00:15,916
+Today we will deal with the following
+problems.
+
+4
+00:00:16,011 --> 00:00:21,369
+First we will define the problem.
+
+5
+00:00:21,457 --> 00:00:25,409
+The goal is to numerically approximate
+
+6
+00:00:25,480 --> 00:00:29,633
+the integral of a continuous function f
+on the interval [a,b].
+
+7
+00:00:29,706 --> 00:00:33,917
+Say the function f is exp(x^2),
+
+8
+00:00:34,053 --> 00:00:37,741
+there is no explicit primitive for this function. 
+
+9
+00:00:37,880 --> 00:00:42,187
+We will introduce the quadrature formula,
+
+10
+00:00:42,263 --> 00:00:46,387
+we will talk about quadrature weights,
+quadrature nodes,
+
+11
+00:00:46,464 --> 00:00:47,438
+we will build the rectangle rule
+(or mid-point rule), the trapezoidal rule,

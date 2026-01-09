@@ -1,0 +1,28 @@
+1
+00:00:00,012 --> 00:00:05,223
+Hello !
+
+2
+00:00:05,312 --> 00:00:10,749
+Today we will discuss
+chapter 8 of the book
+
+3
+00:00:10,837 --> 00:00:16,171
+and we will solve numerically 
+
+4
+00:00:16,337 --> 00:00:20,941
+nonlinear systems of equations.
+
+5
+00:00:21,112 --> 00:00:26,073
+We will start with a nonlinear equation.
+
+6
+00:00:26,237 --> 00:00:31,846
+We shall introduce fixed point iterations
+
+7
+00:00:31,937 --> 00:00:32,850
+followed by the method of choice,

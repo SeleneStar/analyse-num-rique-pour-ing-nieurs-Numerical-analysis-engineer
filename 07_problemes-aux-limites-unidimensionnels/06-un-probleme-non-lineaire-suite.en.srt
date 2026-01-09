@@ -1,0 +1,338 @@
+1
+00:00:00,012 --> 00:00:07,417
+I will now solve the nonlinear
+system of N equations
+
+2
+00:00:07,417 --> 00:00:15,017
+and N unknowns using Newton's method. 
+
+3
+00:00:15,017 --> 00:00:22,477
+I remind you that we are searching for
+
+4
+00:00:22,477 --> 00:00:29,937
+the vector u, with components
+of u_1, u_2 up to u_N,
+
+5
+00:00:29,937 --> 00:00:37,711
+the approximations of u in x_1,
+u in x_2 and so on to u in x_N
+
+6
+00:00:37,711 --> 00:00:45,173
+such that the vector F(u) = 0.
+
+7
+00:00:45,173 --> 00:00:51,721
+And F(u) contains
+
+8
+00:00:51,721 --> 00:00:56,113
+these equation,
+
+9
+00:00:56,113 --> 00:01:03,147
+the first equation is 2u_1 - u_2
+all divided by h^2,
+
+10
+00:01:03,147 --> 00:01:11,490
+the approximation of u'' in x_1,
+
+11
+00:01:11,490 --> 00:01:20,682
+plus x_1 times u_1^3 minus f(x_1),
+
+12
+00:01:20,682 --> 00:01:29,749
+and so on for all equations. 
+
+13
+00:01:29,749 --> 00:01:38,841
+I shall now use Newton's method
+
+14
+00:01:38,841 --> 00:01:47,028
+to find a zero of this function.
+
+15
+00:01:47,028 --> 00:01:55,094
+A short recall on Newton's method.
+
+16
+00:01:55,094 --> 00:02:02,352
+I am searching x such that f(x) = 0.
+
+17
+00:02:02,352 --> 00:02:09,898
+Here the graph of the function f,
+
+18
+00:02:09,898 --> 00:02:17,525
+and here the zero.
+
+19
+00:02:17,525 --> 00:02:25,531
+I start from x_n and I want to calculate x_n+1.
+
+20
+00:02:25,531 --> 00:02:33,720
+So I take the tangent and
+search for the intersection
+
+21
+00:02:33,720 --> 00:02:42,491
+with the x axis. 
+
+22
+00:02:42,491 --> 00:02:51,556
+I have f(x_n),
+
+23
+00:02:51,556 --> 00:02:59,613
+this is the graph of the function f,
+
+24
+00:02:59,613 --> 00:03:05,951
+I have the slope f '(x_n)
+
+25
+00:03:05,951 --> 00:03:14,890
+which is equal to f(x_n),
+the increase in y, f(x_n) - 0
+
+26
+00:03:14,890 --> 00:03:21,908
+divided by the increase in x
+which is x_n minus x_n+1.
+
+27
+00:03:21,908 --> 00:03:27,294
+Beware of the sign: x_n minus x_n+1 !
+
+28
+00:03:27,294 --> 00:03:32,028
+Well f ' (x_n) times x_n minus x_n+1
+
+29
+00:03:32,028 --> 00:03:39,189
+must be equal to f(x_n).
+
+30
+00:03:39,189 --> 00:03:45,398
+This is for a function from R to R.
+
+31
+00:03:45,398 --> 00:03:52,334
+Now for a nonlinear system,
+
+32
+00:03:52,334 --> 00:03:58,336
+let's assume u^n is known,
+
+33
+00:03:58,336 --> 00:04:04,147
+well u^n is the vector of
+components u_1^nn, u_2^n
+
+34
+00:04:04,147 --> 00:04:07,377
+and so on up to u _N^n with N lower
+index and n the upper index. 
+
+35
+00:04:07,377 --> 00:04:12,787
+u^n is an approximation of the
+vector u such that F(u) = 0,
+
+36
+00:04:12,787 --> 00:04:18,422
+and u_n+1 is such that
+
+37
+00:04:18,422 --> 00:04:23,807
+f '(u_n) becomes the jacobian matrix DF
+evaluated in u^n,
+
+38
+00:04:23,807 --> 00:04:29,217
+which I know,
+
+39
+00:04:29,217 --> 00:04:34,677
+times the vector u^n minus u^n+1
+and all this equal to F evaluated in u^n,
+
+40
+00:04:34,677 --> 00:04:38,308
+which is also known
+since u^n is known.
+
+41
+00:04:38,308 --> 00:04:44,404
+Now I must specify what
+the jacobian matrix is. 
+
+42
+00:04:44,404 --> 00:04:50,880
+Here is the expression of F(u),
+
+43
+00:04:50,880 --> 00:04:56,983
+for all u in R^N, with
+components u_1, u_2 up to u_N.
+
+44
+00:04:56,983 --> 00:05:00,488
+I will compute DF evaluated in u.
+
+45
+00:05:00,488 --> 00:05:06,275
+So DF(u), what must I do ?
+
+46
+00:05:06,275 --> 00:05:12,893
+I must compute all the derivatives,
+
+47
+00:05:12,893 --> 00:05:20,024
+so I take the first line,
+
+48
+00:05:20,024 --> 00:05:25,467
+I must differentiate this
+expression with respect to x_1.
+
+49
+00:05:25,467 --> 00:05:33,197
+This will give me the
+coefficient '' 1 - 1 '' of this jacobian.
+
+50
+00:05:33,197 --> 00:05:40,826
+So the derivative of this
+expression with respect to u_1,
+
+51
+00:05:40,826 --> 00:05:48,793
+I get 2 / h^2
+
+52
+00:05:48,793 --> 00:05:56,166
+and here 3 * x_1 * u_1^2.
+
+53
+00:05:56,166 --> 00:06:04,675
+ I have 2 over h squared
+
+54
+00:06:04,675 --> 00:06:12,838
+plus 3 times x_1 times u_1 squared.
+
+55
+00:06:12,838 --> 00:06:20,644
+This is the derivative of this
+first line with respect to u_1.
+
+56
+00:06:20,644 --> 00:06:28,521
+Then I must differentiate the
+first line with respect to u_2,
+
+57
+00:06:28,521 --> 00:06:34,224
+So here I simply have -1 over h.
+
+58
+00:06:34,224 --> 00:06:42,297
+This is the coefficient on the
+first line second column ("1 - 2")
+
+59
+00:06:42,297 --> 00:06:49,125
+of the jacobian matrix. 
+
+60
+00:06:49,125 --> 00:06:55,345
+Next I must differentiate
+with respect to u_3,
+
+61
+00:06:55,345 --> 00:07:01,352
+but u_3 does not appear in this
+equation so the derivative is 0.
+
+62
+00:07:01,352 --> 00:07:07,146
+Ans do on up to u_N where
+the derivatives are o.
+
+63
+00:07:07,146 --> 00:07:13,521
+So on the first line of
+this matrix I only have
+
+64
+00:07:13,521 --> 00:07:20,264
+the derivative w.r.t. u_1,
+
+65
+00:07:20,264 --> 00:07:29,513
+and here the derivative w.r.t. u_2.
+
+66
+00:07:29,513 --> 00:07:39,002
+By doing the same thing
+on the second line,
+
+67
+00:07:39,002 --> 00:07:50,027
+I get -1 / h^2,
+
+68
+00:07:50,027 --> 00:07:58,562
+the term here below the diagonal-
+
+69
+00:07:58,562 --> 00:08:02,813
+The term on the diagonal is 2 / h^2
+
+70
+00:08:02,813 --> 00:08:08,045
+plus  3 times x_2 times u_2 squared.
+
+71
+00:08:08,045 --> 00:08:13,845
+And next I have I will
+differentiate w.r.t. u_3,
+
+72
+00:08:13,845 --> 00:08:19,616
+and will get  -1 / h^2 for the
+term above the diagonal.
+
+73
+00:08:19,616 --> 00:08:25,850
+I will obtain a tridiagonal matrix.
+
+74
+00:08:25,850 --> 00:08:31,251
+The coefficient above and
+below the diagonal are -1/ h^2.
+
+75
+00:08:31,251 --> 00:08:36,435
+Whereas the coefficients
+on the diagonal are for example
+
+76
+00:08:36,435 --> 00:08:42,559
+2 over h squared plus 3 times
+x_N times u_N squared.
+
+77
+00:08:42,559 --> 00:08:44,954
+All the other elements are zero.

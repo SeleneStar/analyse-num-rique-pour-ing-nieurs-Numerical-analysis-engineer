@@ -1,0 +1,409 @@
+1
+00:00:00,012 --> 00:00:07,368
+I will now present a
+finite difference method
+
+2
+00:00:07,368 --> 00:00:14,211
+which allow us to compute an approximation
+of the solution u of our toy problem,
+
+3
+00:00:14,211 --> 00:00:21,079
+the elastic rope problem.
+
+4
+00:00:21,079 --> 00:00:25,766
+Firstly, I will subdivide
+
+5
+00:00:25,766 --> 00:00:30,893
+the interval [0,1] which models
+the rope into sub-intervals.
+
+6
+00:00:30,893 --> 00:00:37,935
+So I cut the rope into 2, then 4, then 8.
+
+7
+00:00:37,935 --> 00:00:45,642
+I can write x_1 the first point and
+x_N the last point inside the rope.
+
+8
+00:00:45,642 --> 00:00:51,097
+Here N is a positive integer
+which should be large, 
+
+9
+00:00:51,097 --> 00:00:57,745
+and I write h = 1 over
+N plus 1 the step size,
+
+10
+00:00:57,745 --> 00:01:04,648
+which should be small if N is large.
+
+11
+00:01:04,648 --> 00:01:11,519
+N will approach infinity,
+and h will approach 0.
+
+12
+00:01:11,519 --> 00:01:18,877
+Therefore, in the middle I have a point x_i,
+to its left x_i minus h, that is x_i-1
+
+13
+00:01:18,877 --> 00:01:28,142
+and to its right x_i plus h,
+that is x_i+1.
+
+14
+00:01:28,142 --> 00:01:36,465
+x_0 coincides with
+0 and x_N+1 with 1,
+
+15
+00:01:36,465 --> 00:01:40,780
+hence I have x_i equal to h times i
+for i starting at 0 up to N+1.
+
+16
+00:01:40,780 --> 00:01:44,382
+The goal of the method
+is the following:
+
+17
+00:01:44,382 --> 00:01:49,841
+the goal of the numerical method
+is to present a scheme
+
+18
+00:01:49,841 --> 00:01:53,943
+which will allow us to compute
+values u_i,
+
+19
+00:01:53,943 --> 00:01:58,169
+approximations of u at point x_i,
+which I do not know.
+
+20
+00:01:58,169 --> 00:02:03,658
+I recall that u(x) is the
+displacement of the elastic rope
+
+21
+00:02:03,658 --> 00:02:07,884
+I don't know u(x),
+
+22
+00:02:07,884 --> 00:02:13,222
+I will approximate u(x_i) by u_i,
+
+23
+00:02:13,222 --> 00:02:19,564
+for all i from 1 up to N.
+
+24
+00:02:19,564 --> 00:02:22,537
+Here I can draw a picture,
+when the x_i are equidistant
+
+25
+00:02:22,537 --> 00:02:27,197
+separated by h, the
+distance between two consecutive points.
+
+26
+00:02:27,197 --> 00:02:31,583
+I now want to present the numerical scheme.
+
+27
+00:02:31,583 --> 00:02:36,892
+The differential equation is the following:
+
+28
+00:02:36,892 --> 00:02:42,232
+minus the second derivative of u
+with respect to x equal to f (x):
+
+29
+00:02:42,232 --> 00:02:47,330
+here I write it down: -u''(x) = f(x).
+Which is satisfied for all x
+
+30
+00:02:47,330 --> 00:02:52,935
+in the interval [0,1].
+I can write it at points x_i
+
+31
+00:02:52,935 --> 00:02:59,421
+-u''(x_i) = f(x_i) and this
+
+32
+00:02:59,421 --> 00:03:05,908
+is true for all interior
+nodes with i from 1 up to N.
+
+33
+00:03:05,908 --> 00:03:12,501
+ I use a centered
+finite difference formula 
+
+34
+00:03:12,501 --> 00:03:16,589
+to approximate the second derivative.
+
+35
+00:03:16,589 --> 00:03:23,217
+We saw it in chapter 2.
+
+36
+00:03:23,217 --> 00:03:28,814
+The second derivative in node
+x_i can be approximated by 
+
+37
+00:03:28,814 --> 00:03:33,787
+minus 2 times the
+value in x_i of u,
+
+38
+00:03:33,787 --> 00:03:39,221
+with u evaluated in x_i minus h,
+but x_i minus h is x_i-1;
+
+39
+00:03:39,221 --> 00:03:43,813
+and the value if u in x_i plus h that is x_i+1.
+
+40
+00:03:43,813 --> 00:03:49,386
+All this divided by h squared. 
+
+41
+00:03:49,386 --> 00:03:52,811
+There is a minus sign in front
+of the second derivative
+
+42
+00:03:52,811 --> 00:03:58,643
+and this term is equal to f evaluated in x_i. 
+
+43
+00:03:58,643 --> 00:04:04,014
+Of course, as I approximated
+the second derivative
+
+44
+00:04:04,014 --> 00:04:09,504
+with this finite difference formula 
+
+45
+00:04:09,504 --> 00:04:14,539
+I have a remainder  which is a term of order h^2,
+
+46
+00:04:14,539 --> 00:04:19,930
+this remainder term
+will be divided by 4
+
+47
+00:04:19,930 --> 00:04:24,938
+ each time h is divided by 2,
+
+48
+00:04:24,938 --> 00:04:28,253
+assuming that u is 4 times
+continuously differentiable. 
+
+49
+00:04:28,253 --> 00:04:33,829
+We know that this O(h^2) term
+
+50
+00:04:33,829 --> 00:04:38,545
+involves the fourth derivatives
+of u in the interval [0,1].
+
+51
+00:04:38,545 --> 00:04:44,289
+This was discussed in chapter 2.
+
+52
+00:04:44,289 --> 00:04:48,625
+Now I can write a scheme:
+
+53
+00:04:48,625 --> 00:04:54,095
+A numerical scheme is something
+I will be able to implement
+
+54
+00:04:54,095 --> 00:04:59,874
+on a computer, which will allow me
+
+55
+00:04:59,874 --> 00:05:04,940
+to compute the approximations u_i.
+
+56
+00:05:04,940 --> 00:05:11,625
+So to obtain this scheme,
+I replace u at node x_i,
+
+57
+00:05:11,625 --> 00:05:18,307
+which is unknown,
+by its approximation u_i,
+
+58
+00:05:18,307 --> 00:05:24,133
+which will be computed
+thanks to a computer. 
+
+59
+00:05:24,133 --> 00:05:28,853
+The same thing for u 
+evaluated in x_i-1 by u_i-1
+
+60
+00:05:28,853 --> 00:05:34,241
+and u in x_i+1 by u_i+1.
+
+61
+00:05:34,241 --> 00:05:40,002
+Therefore I have the following scheme:
+
+62
+00:05:40,002 --> 00:05:47,856
+I have two times u_i,
+
+63
+00:05:47,856 --> 00:05:53,940
+on the left minus u_i-1 and
+u_i+1 on the right,
+
+64
+00:05:53,940 --> 00:06:01,023
+all this divided by
+the square of h,
+
+65
+00:06:01,023 --> 00:06:07,894
+this must be equal
+to f evaluated in x_i,
+
+66
+00:06:07,894 --> 00:06:12,176
+and I discard the O(h^2) term,
+
+67
+00:06:12,176 --> 00:06:18,576
+since it don't know how to
+implement it.
+
+68
+00:06:18,576 --> 00:06:24,444
+these relations must be satisfied
+
+69
+00:06:24,444 --> 00:06:30,423
+for all i from 1 to N,
+
+70
+00:06:30,423 --> 00:06:36,646
+for i=1 to N.
+
+71
+00:06:36,646 --> 00:06:40,422
+Et vous voyez ici dans cette expression
+
+72
+00:06:40,422 --> 00:06:46,598
+When choosing the index i = 1
+
+73
+00:06:46,598 --> 00:06:53,387
+I have u_1, here u_2 and here u_0,
+
+74
+00:06:53,387 --> 00:06:58,169
+so what is u_0 worth?
+u_0 is the displacement of the rope in x_0,
+
+75
+00:06:58,169 --> 00:07:02,961
+which is zero.
+
+76
+00:07:02,961 --> 00:07:07,390
+Hence I write that u_0 = 0.
+
+77
+00:07:07,390 --> 00:07:10,755
+The same on the right end, the displacement
+of the rope in x_n+1 is zero
+
+78
+00:07:10,755 --> 00:07:16,642
+which allows me to write u_n+1 = 0.
+
+79
+00:07:16,642 --> 00:07:22,406
+Now I have my numerical
+scheme which allows me to
+
+80
+00:07:22,406 --> 00:07:26,546
+approximate u in x_i with u_i,
+for all i from 1 to N.
+
+81
+00:07:26,546 --> 00:07:32,320
+This scheme is equivalent
+to solving a linear system.
+
+82
+00:07:32,320 --> 00:07:38,327
+This system can be
+written the following way:
+
+83
+00:07:38,327 --> 00:07:42,374
+a matrix which I call A
+
+84
+00:07:42,374 --> 00:07:47,344
+and the vector of
+unknowns named u.
+
+85
+00:07:47,344 --> 00:07:53,040
+So the vector of unknowns is
+simply u_1, u_2, up to u_N.
+
+86
+00:07:53,040 --> 00:07:58,775
+Donc ici U1 U2 ... jusqu’à U N
+
+87
+00:07:58,775 --> 00:08:04,608
+and on the right hand side, the vector,
+which is known, contains the forces 
+
+88
+00:08:04,608 --> 00:08:10,338
+applied in x_1, x_2 up to x_N.
+
+89
+00:08:10,338 --> 00:08:15,922
+I call this vector f. 
+
+90
+00:08:15,922 --> 00:08:18,672
+I state that this scheme corresponds
+to solving a linear system.

@@ -1,0 +1,19 @@
+We'll start this lesson 
+by recalling Gaussian elimination, you have already
+introduced this method in your linear algebra course. We'll see this method again 
+in a more algorithmic form. So we want to solve the 
+linear system Ax=b where A is a NxN matrix. Here is A, with N rows and N columns, its first entry is a11 and goes to a1N, first row,
+ Nth column Then we have the first
+ column here, so the entries a11 to aN1, and finally, at the last row, 
+last column we have the coefficient aNN. Here is our matrix A. I am looking for the unknown
+vector x such that Ax=b with entries x1, x2, ..., xN, and b the right side of the equation with entries b1, b2, ..., bN. Here are x and b. The principle of 
+Gaussian elimination is to transform the linear system making linear combinations of
+rows and columns, in a linear system
+that I'll write, a linear system with N lines and 
+N columns, I'll call the matrix of the system, U U stands for upper triangular matrix, this upper triangular matrix has 1's 
+on its diagonal and 0 below. The solution of the linear system, is still the vector x
+with entries x1, x2, ..., xN, and the right side of the equation changed, I'll call it d, with entries 
+d1, d2, ..., dN. Here is d, and here is x. And the coefficients of the matrix U are U12 in first row, second column, until U1N at the first row, 
+Nth column and so on we have the entry U(N-1)N. So the goal is starting with Ax=b to end up with this system Ux=d in N steps. The first step is as follows. Here is the matrix A, what we do is put a 1 here, 
+instead of coefficient a11, by simply dividing the line by the 
+first entry a11, provided it's nonzero, then we put a 0 here at the coefficient a21,

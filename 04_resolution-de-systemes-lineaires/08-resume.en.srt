@@ -1,0 +1,202 @@
+1
+00:00:00,012 --> 00:00:07,283
+Here is a summary of chapters 4,5,6 : 
+Resolution of linear systems.
+
+2
+00:00:07,408 --> 00:00:14,391
+Given a matrix A and a 
+vector b, 
+
+3
+00:00:14,511 --> 00:00:21,329
+we want to solve the linear 
+system Ax=b,
+
+4
+00:00:21,452 --> 00:00:27,859
+so here N, the number of lines
+and columns of A is large,
+
+5
+00:00:27,859 --> 00:00:35,242
+in applications, N will go from 10
+to 10^9 (a billion).
+
+6
+00:00:35,369 --> 00:00:43,099
+So we have direct methods,
+
+7
+00:00:43,223 --> 00:00:48,184
+or iterative methods.
+
+8
+00:00:48,271 --> 00:00:53,344
+The direct methods are :
+
+9
+00:00:53,432 --> 00:00:58,322
+Gaussian elimination (chapter 4),
+
+10
+00:00:58,405 --> 00:01:03,250
+or the LU decomposition
+for any matrix, 
+
+11
+00:01:03,334 --> 00:01:07,688
+or LLᵀ in the case of 
+a symmetric positive
+
+12
+00:01:07,774 --> 00:01:12,734
+definite matrix, that's chapter 5.
+
+13
+00:01:12,822 --> 00:01:17,782
+Then we have iterative methods : 
+we still didn't study this chapter
+
+14
+00:01:17,872 --> 00:01:23,206
+which is important in practice,
+
+15
+00:01:23,297 --> 00:01:28,567
+since if we solve partial 
+differential equations in dimension 3
+
+16
+00:01:28,745 --> 00:01:33,546
+we have to use the 
+iterative methods.
+
+17
+00:01:33,637 --> 00:01:38,796
+It is important in practice but not
+studies in this course.
+
+18
+00:01:38,886 --> 00:01:43,465
+Let's go back to chapter 4 :
+Gaussian elimination.
+
+19
+00:01:43,556 --> 00:01:49,295
+Here is our linear system Ax=b,
+
+20
+00:01:49,391 --> 00:01:54,795
+we want to transform 
+this linear system
+
+21
+00:01:54,894 --> 00:02:00,346
+in an equivalent one, Ux=d.
+
+22
+00:02:00,447 --> 00:02:05,543
+Equivalent means that I have the same
+vector x of unknowns,
+
+23
+00:02:05,726 --> 00:02:11,922
+x1,x2,...,xN.
+
+24
+00:02:12,029 --> 00:02:17,421
+We changed the right side of 
+the equation and
+
+25
+00:02:17,519 --> 00:02:23,441
+changed the matrix.
+
+26
+00:02:23,538 --> 00:02:28,934
+The matrix U is the upper 
+triangular matrix with 0's
+
+27
+00:02:29,112 --> 00:02:34,142
+on the lower triangular part,
+
+28
+00:02:34,232 --> 00:02:39,191
+we decided to put 1's
+on the diagonal, 
+
+29
+00:02:39,279 --> 00:02:44,065
+and its entries in 
+the upper triangular part.
+
+30
+00:02:44,155 --> 00:02:48,821
+Then it is easy to solve
+the linear system Ux=d.
+
+31
+00:02:48,910 --> 00:02:54,015
+To end up with this linear system Ux=d,
+
+32
+00:02:54,103 --> 00:02:59,726
+we proceed in N steps.
+
+33
+00:02:59,836 --> 00:03:05,666
+First step, we put a 1
+on the diagonal instead of the
+
+34
+00:03:05,776 --> 00:03:12,080
+coefficient, and 0 on the 
+other entries of the first column.
+
+35
+00:03:12,192 --> 00:03:17,338
+On the second step we put a 1 on the 
+entry 2,2
+
+36
+00:03:17,433 --> 00:03:22,294
+and then 0's, and so on
+
+37
+00:03:22,450 --> 00:03:27,136
+until the last but one step 
+where we have 1 0,
+
+38
+00:03:27,222 --> 00:03:32,457
+or the last one where we have a 1.
+
+39
+00:03:32,457 --> 00:03:37,604
+Then we saw chapter 5
+
+40
+00:03:37,604 --> 00:03:42,180
+the LU decomposition, here 
+we wanted to write A as the product
+
+41
+00:03:42,180 --> 00:03:46,917
+of a lower triangular matrix L
+
+42
+00:03:46,917 --> 00:03:53,808
+with 0's in the upper 
+triangular part
+
+43
+00:03:53,808 --> 00:04:00,089
+and a matrix U, which is 
+upper triangular with 0's 
+
+44
+00:04:00,089 --> 00:04:03,125
+on the lower triangular part, where
+we chose to have 1's on the diagonal.

@@ -1,0 +1,32 @@
+I just introduced the forward
+Euler's method. (u_(n+1)- u_n)/h = f(u_n, tn). Now I will present Euler's
+backward method, which is written : 
+(u_(n+1) - u_n)/h, as in the forward method and instead of f(u_n,tn)
+we write f(u_(n+1),t(n+1)). How do we get this method ? Well, we write the 
+differential equation at time t(n+1,) so u'(t(n+1))= f(u(t(n+1)),t(n+1)) this time we use a backward 
+finite difference formula, in other words we'll approach
+u'(t(n+1)) by (u(t(n+1))-u(t(n+1)-h))/h this must be equal to f(u(t(n+1)),t(n+1)) plus obviously a remainder of 
+order 1 in h, since I used a backward finite difference formula. That was in chapter 2 of the course. Now, to get the scheme, 
+I simply replace u(t(n+1)), the exact solution at 
+the time t(n+1), which I do not know, 
+by u_(n+1). I replace u(tn) which I 
+do not know, by u_n, and likewise here, 
+f(u_(n+1),t(n+1)), I give up on the term in O(h) and get Euler's backward method. This scheme is an implicit scheme. What does this mean? Well, there is an implicit relation
+between u_(n+1) and u_n, so I cannot write 
+u_(n+1) =... since u_(n+1) appears here and there, But I can write the method 
+in the following way: I can write 
+(u_(n+1)-u_n)-h*f(u_(n+1),t(n+1)), this must be equal to 0,
+so if I denote this as g(u_(n+1)), it 
+boils down to finding the 0 of the function g. So u_(n+1) is the zero of the function g. The function g which is defined 
+for all x in ℝ by g(x)=x, 
+so I replace u_(n+1) by x, x-u_n, which is known, 
+minus f(x,t(n+1)). And to find the zero of the function
+I will use Newton's method, 
+so I will need g': g'(x)=1, 
+u_n is know, minus here df*dx at (x,t(n+1)). So Newton's method is
+written in the following way: The Newton method that let
+us from u_n which we know, to find u_(n+1), 
+such that g(u_(n+1))=0. I start from u_n, which is the last value I computed. Then I do a loop
+m=0,1,2, etc ... It is the Newton's loop, so I let x_(m+1)=x_m-g(x_m), 
+(I am looking for the zero of g) divided by g'(xm). So g(x_m) = x_m-u_n (which we know)
+-f(x_m,t(n+1))/g'(x_m),

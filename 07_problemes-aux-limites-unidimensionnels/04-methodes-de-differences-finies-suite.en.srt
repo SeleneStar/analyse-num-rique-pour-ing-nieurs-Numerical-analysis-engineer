@@ -1,0 +1,390 @@
+1
+00:00:00,012 --> 00:00:07,032
+I remind you that I subdivided
+this elastic rope on the interval [0,1]
+
+2
+00:00:07,032 --> 00:00:14,767
+into sub-intervals of equal length h, here.
+
+3
+00:00:14,767 --> 00:00:20,957
+This is the exact displacement
+of the rope which is unknown,
+
+4
+00:00:20,957 --> 00:00:28,372
+here is the experiment I will do.
+
+5
+00:00:28,372 --> 00:00:36,205
+I will first choose three points,
+
+6
+00:00:36,205 --> 00:00:41,650
+I will compute the approximation
+of the displacement in 3 points,
+
+7
+00:00:41,650 --> 00:00:47,671
+here is the approximate deformed rope,
+
+8
+00:00:47,671 --> 00:00:54,137
+next I will divide h by 2,
+
+9
+00:00:54,137 --> 00:00:58,729
+therefore I compute everything
+in 7 points instead of 3,
+
+10
+00:00:58,729 --> 00:01:05,189
+I cut h in half and get
+
+11
+00:01:05,189 --> 00:01:13,135
+the first node, second up to seventh point.
+
+12
+00:01:13,135 --> 00:01:20,355
+Here is the approximation of the
+displacement with seven points.
+
+13
+00:01:20,355 --> 00:01:27,198
+The question is the following.
+
+14
+00:01:27,198 --> 00:01:34,319
+Does u_i, the approximation
+of u in point x_i,
+
+15
+00:01:34,319 --> 00:01:40,515
+converge to the exact solution
+
+16
+00:01:40,515 --> 00:01:47,043
+u in point x_i, which is unknown, as h approaches 0?
+
+17
+00:01:47,043 --> 00:01:50,183
+I claim this is the case,
+if you look here, 
+
+18
+00:01:50,183 --> 00:01:55,898
+you see the error for 3 points
+
+19
+00:01:55,898 --> 00:02:01,768
+this quantity was the error,
+and by dividing h by 2
+
+20
+00:02:01,768 --> 00:02:07,807
+the error has been divided by 4.
+
+21
+00:02:07,807 --> 00:02:13,968
+I claim that the error is divided by
+2^2 = 4 each time h is divided by 2.
+
+22
+00:02:13,968 --> 00:02:20,932
+This method converges at rate O(h^2).
+
+23
+00:02:20,932 --> 00:02:27,782
+I give now the precise mathematical statement
+
+24
+00:02:27,782 --> 00:02:34,141
+of this result.
+
+25
+00:02:34,141 --> 00:02:40,430
+Theorem: 
+
+26
+00:02:40,430 --> 00:02:46,666
+let u be 4 times
+continuously differentiable
+
+27
+00:02:46,666 --> 00:02:50,152
+on the interval [0,1], in other words
+
+28
+00:02:50,152 --> 00:02:55,762
+the data must be such
+that this function u
+
+29
+00:02:55,762 --> 00:03:01,748
+is 4 times continuously differentiable.
+
+30
+00:03:01,748 --> 00:03:06,836
+Then there exists
+a C positive such that
+
+31
+00:03:06,836 --> 00:03:12,087
+for all h,
+
+32
+00:03:12,087 --> 00:03:18,519
+positive and smaller than one,
+
+33
+00:03:18,519 --> 00:03:24,117
+the maximum over i=1,...N,
+
+34
+00:03:24,117 --> 00:03:27,929
+of the error u(x_i)-u_i
+
+35
+00:03:27,929 --> 00:03:33,091
+in absolute value
+
+36
+00:03:33,091 --> 00:03:37,081
+I claim that this error is smaller than C times h^2.
+
+37
+00:03:37,081 --> 00:03:42,780
+Proof of this theorem. 
+
+38
+00:03:42,780 --> 00:03:47,802
+Here is the numerical scheme,
+
+39
+00:03:47,802 --> 00:03:53,167
+le schéma c'était schéma numérique,
+je vous rappelle le schéma,
+
+40
+00:03:53,167 --> 00:03:58,364
+-u_i-1 + 2 u_i - u_i+1 all divided by h^2,
+
+41
+00:03:58,364 --> 00:04:05,820
+moins <i>ui + 1</i>, la valeur à droite 
+divisée par <i>h²</i>,
+
+42
+00:04:05,820 --> 00:04:14,472
+equal to f(x_i)
+
+43
+00:04:14,472 --> 00:04:21,656
+for all i from 1 up to N.
+
+44
+00:04:21,656 --> 00:04:30,462
+It can be written in a more
+compact form A u = f
+
+45
+00:04:30,462 --> 00:04:41,236
+where A is the tridiagonal matrix
+with 2 on the diagonal and -1 off diagonal,
+
+46
+00:04:41,236 --> 00:04:47,819
+f the vector containing the
+values f(x_i) for i from 1 to N.
+
+47
+00:04:47,819 --> 00:04:55,504
+Now the exact solution,
+
+48
+00:04:55,504 --> 00:05:05,552
+so u(x) satisfies the following
+equation,
+
+49
+00:05:05,552 --> 00:05:13,872
+do not mix up u(x_i) with u_i,
+
+50
+00:05:13,872 --> 00:05:21,870
+u_i is the approximation
+
+51
+00:05:21,870 --> 00:05:29,783
+and u(x_i) is the exact value at
+node x_i which I do not know. 
+
+52
+00:05:29,783 --> 00:05:36,739
+So u satisfies 2 u(x_i)
+minus u(x_i-1) minus u(x_i+1) divided by h^2,
+
+53
+00:05:36,739 --> 00:05:41,914
+all this equal to f(x_i) plus a term of order O(h^2),
+
+54
+00:05:41,914 --> 00:05:49,968
+I will write these relations for i from 1 to N,
+
+55
+00:05:49,968 --> 00:05:57,372
+Je vais écrire ces lignes 
+sous la forme suivante :
+
+56
+00:05:57,372 --> 00:06:04,487
+I write A w = f + ,
+
+57
+00:06:04,487 --> 00:06:12,614
+where w is the vector containing the
+exact solution at nodes x_i,
+
+58
+00:06:12,614 --> 00:06:20,272
+so u(x_1), u(x_2) up to u(x_N), 
+
+59
+00:06:20,272 --> 00:06:27,925
+with the remainder is a vector
+
+60
+00:06:27,925 --> 00:06:35,402
+with components r_1, r_2 and so on up to r_N.
+
+61
+00:06:35,402 --> 00:06:40,320
+From chapter 2,
+
+62
+00:06:40,320 --> 00:06:47,926
+I have proven that r_i was
+bounded by a constant time h^2,
+
+63
+00:06:47,926 --> 00:06:54,418
+if you go back to the proof
+
+64
+00:06:54,418 --> 00:07:00,065
+of the finite difference formula
+for the second derivative,
+
+65
+00:07:00,065 --> 00:07:07,749
+you can see that this remainder is
+
+66
+00:07:07,749 --> 00:07:14,407
+one twelfth of the maximum of the fourth derivative of x,
+
+67
+00:07:14,407 --> 00:07:21,886
+taken in absolute value over the interval [0,1].
+
+68
+00:07:21,886 --> 00:07:28,456
+So A u = f,
+
+69
+00:07:28,456 --> 00:07:32,080
+and A w = f +r with w containing the
+exact values at nodes x_1, x_2 up to x_N,
+
+70
+00:07:32,080 --> 00:07:38,819
+and r the errors which are bounded by h^2.
+
+71
+00:07:38,819 --> 00:07:44,880
+By substracting these two lines,
+
+72
+00:07:44,880 --> 00:07:50,454
+I get A(w-u) = f+r-f, that is r.
+
+73
+00:07:50,454 --> 00:07:57,049
+This is the equation for the
+vector containing the errors,
+
+74
+00:07:57,049 --> 00:08:05,121
+that is u (x_1) - u_1 and u(x_2) - u_2 and so on. 
+
+75
+00:08:05,121 --> 00:08:12,172
+Now I state a lemma which
+will allow me to conclude,
+
+76
+00:08:12,172 --> 00:08:20,005
+a linear algebra lemma
+given without proof.
+
+77
+00:08:20,005 --> 00:08:27,210
+Let g be any vector of R^N,
+
+78
+00:08:27,210 --> 00:08:34,897
+and let v such that A v = g, 
+
+79
+00:08:34,897 --> 00:08:42,785
+the matrix A being
+
+80
+00:08:42,785 --> 00:08:50,197
+1/h^2 times the matrix
+with 2 on the diagonal and 
+
+81
+00:08:50,197 --> 00:08:56,234
+-1 above and below the diagonal.
+
+82
+00:08:56,234 --> 00:09:04,820
+So let g be a vector and v such that A v = g.
+
+83
+00:09:04,820 --> 00:09:16,041
+Then the maximum of the absolute value of
+the component v_i
+
+84
+00:09:16,041 --> 00:09:29,319
+is less than
+
+85
+00:09:29,319 --> 00:09:34,204
+the maximum of the absolute value
+of the components g_i
+
+86
+00:09:34,204 --> 00:09:40,048
+times one over eight,
+
+87
+00:09:40,048 --> 00:09:45,618
+g_i being the components of vector g.
+
+88
+00:09:45,618 --> 00:09:51,341
+Thanks to this lemma, I can now conclude.
+
+89
+00:09:51,341 --> 00:09:57,141
+I remind you that I have A(w-u) = r, 
+
+90
+00:09:57,141 --> 00:09:59,188
+so I apply this Lemma with g = r,

@@ -1,0 +1,235 @@
+1
+00:00:00,012 --> 00:00:07,559
+Let's move to the LLᵀ decomposition,
+also called Cholesky decomposition,
+
+2
+00:00:07,681 --> 00:00:14,099
+which is applied in the case where
+
+3
+00:00:14,220 --> 00:00:21,196
+the matrix A is a symmetric 
+positive definite matrix.
+
+4
+00:00:21,317 --> 00:00:27,452
+First of all, let's 
+give a definition.
+
+5
+00:00:27,551 --> 00:00:33,671
+Let A be a NxN matrix.
+
+6
+00:00:33,774 --> 00:00:39,530
+This matrix is symmetric positive
+definite,
+
+7
+00:00:39,628 --> 00:00:46,499
+if the three following 
+conditions are met.
+
+8
+00:00:46,622 --> 00:00:54,336
+First, A is symmetric,
+
+9
+00:00:54,471 --> 00:01:02,097
+A=Aᵀ (transpose of A) in the sense where
+the entries aij=aji
+
+10
+00:01:02,097 --> 00:01:11,858
+for all i,j between 1 and N.
+
+11
+00:01:11,858 --> 00:01:20,402
+Second condition: 
+
+12
+00:01:20,402 --> 00:01:27,901
+if I take any vector x
+in ℝ^N,
+
+13
+00:01:27,901 --> 00:01:35,966
+and compute xᵀAx,
+
+14
+00:01:35,966 --> 00:01:45,454
+then this quantity is always positive
+or 0.
+
+15
+00:01:45,454 --> 00:01:53,582
+Let me remind you that here,  xᵀAx
+
+16
+00:01:53,582 --> 00:02:01,190
+is the same at the inner product
+between x and Ax,
+
+17
+00:02:01,190 --> 00:02:08,553
+that is, the sum for i from 1 to N,
+
+18
+00:02:08,553 --> 00:02:15,295
+of the ith entry of the vector xi
+
+19
+00:02:15,295 --> 00:02:20,986
+with the ith entry of the vector Ax,
+
+20
+00:02:20,986 --> 00:02:28,276
+which is the sum over 
+all the subscripts i,j from 1 to N,
+
+21
+00:02:28,276 --> 00:02:34,241
+so the sum over i, from 1 to N, 
+sum over over j from 1 to N
+
+22
+00:02:34,241 --> 00:02:41,367
+of aij*xi*xj.
+
+23
+00:02:41,367 --> 00:02:48,364
+Thus the second condition is that
+xᵀAx is nonnegative.
+
+24
+00:02:48,364 --> 00:02:55,087
+c'est un scalaire.
+
+25
+00:02:55,087 --> 00:03:00,743
+And the last condition,
+xᵀAx =0
+
+26
+00:03:00,743 --> 00:03:05,762
+if and only if x is the 0 vector.
+
+27
+00:03:05,762 --> 00:03:11,257
+So if A is a symmetric definite positive 
+matrix,
+
+28
+00:03:11,257 --> 00:03:16,214
+we will abbreviate symmetric 
+positive definite with  "sdp",
+
+29
+00:03:16,214 --> 00:03:21,870
+if A is sdp, 
+
+30
+00:03:21,870 --> 00:03:27,931
+then
+
+31
+00:03:27,931 --> 00:03:34,118
+we can show that there exists
+a unique decomposition A=LLᵀ,
+
+32
+00:03:34,118 --> 00:03:39,654
+so there exists a lower matrix L,
+
+33
+00:03:39,654 --> 00:03:44,692
+with diagonal entries Lii
+that are stricly positive,
+
+34
+00:03:44,692 --> 00:03:50,211
+such that A=LLᵀ,
+
+35
+00:03:50,211 --> 00:03:55,019
+again L is lower triangular.
+
+36
+00:03:55,019 --> 00:04:00,977
+Donc triangulaire inférieure,
+<i>lower metrics</i> en anglais.
+
+37
+00:04:00,977 --> 00:04:07,220
+I can draw the following.
+
+38
+00:04:07,220 --> 00:04:14,347
+Here is the matrix A, 
+
+39
+00:04:14,347 --> 00:04:22,372
+with entries a11, ..., a1N on the 
+first line,
+
+40
+00:04:22,372 --> 00:04:29,883
+a11, ..., aN1 on the first column, 
+until aNN.
+
+41
+00:04:29,883 --> 00:04:36,903
+If A is sdp, this matrix,
+
+42
+00:04:36,903 --> 00:04:43,996
+can be written as the product of L
+
+43
+00:04:43,996 --> 00:04:51,624
+which is a lower matrix,
+
+44
+00:04:51,624 --> 00:04:58,564
+since it is lower triangular, 
+
+45
+00:04:58,564 --> 00:05:05,380
+it has coefficients L11, L22, ..., LNN, 
+
+46
+00:05:05,380 --> 00:05:11,283
+that are strictly positive.
+
+47
+00:05:11,283 --> 00:05:16,659
+The upper triangular part has only zeroes, 
+
+48
+00:05:16,659 --> 00:05:21,341
+and here we have the coefficient LN1, 
+and so on.
+
+49
+00:05:21,341 --> 00:05:26,297
+And then Lᵀ is the transposed of L.
+
+50
+00:05:26,297 --> 00:05:30,886
+Donc transposé.
+
+51
+00:05:30,886 --> 00:05:35,357
+The diagonal entries are the same, 
+L11, L22, ...,LNN.
+
+52
+00:05:35,357 --> 00:05:40,380
+La partie triangulaire supérieure
+qui avait des coefficients nuls
+
+53
+00:05:40,380 --> 00:05:43,777
+se retrouve dans la partie, cette fois-ci,
+triangulaire inférieure,

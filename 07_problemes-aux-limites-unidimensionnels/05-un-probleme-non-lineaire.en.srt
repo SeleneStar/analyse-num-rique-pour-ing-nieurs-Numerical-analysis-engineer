@@ -1,0 +1,345 @@
+1
+00:00:00,012 --> 00:00:07,107
+Now I want to solve
+a nonlinear boundary value problem.
+
+2
+00:00:07,107 --> 00:00:14,106
+This nonlinear problem is the following.
+
+3
+00:00:14,106 --> 00:00:20,675
+u must satisfy the following equation: 
+
+4
+00:00:20,675 --> 00:00:27,223
+-u''(x)
+
+5
+00:00:27,223 --> 00:00:34,012
+plus a non linear term which
+I write x times u(x)^3,
+
+6
+00:00:34,012 --> 00:00:37,200
+equal to f(x) with x in the interval [0,1]
+with the boundary conditions
+
+7
+00:00:37,200 --> 00:00:42,490
+u (0) = 0 and u( 1 ) = 0.
+
+8
+00:00:42,490 --> 00:00:47,679
+I remind you that the
+function f is defined on the 0,1 interval
+
+9
+00:00:47,679 --> 00:00:53,425
+and I am searching for
+u which satisfies this equation.
+
+10
+00:00:53,425 --> 00:00:58,258
+In the previous linear example
+
+11
+00:00:58,258 --> 00:01:02,459
+dans le cas linéaire, c'est-à-dire
+si cet terme n'existe pas,
+
+12
+00:01:02,459 --> 00:01:08,241
+when I apply 2 times f, 
+
+13
+00:01:08,241 --> 00:01:14,988
+well the solution to the problem
+is 2 times u.
+
+14
+00:01:14,988 --> 00:01:21,152
+This is not the case in the nonlinear problem.
+
+15
+00:01:21,152 --> 00:01:28,178
+As before, I subdivide
+
+16
+00:01:28,178 --> 00:01:34,517
+the interval [0,1] into sub-intervals.
+
+17
+00:01:34,517 --> 00:01:40,881
+Here in 2, 4 and 8 and so on.
+
+18
+00:01:40,881 --> 00:01:47,621
+And again like previously,
+I name the first node x_1,
+
+19
+00:01:47,621 --> 00:01:50,822
+and x_N the last. 
+
+20
+00:01:50,822 --> 00:01:57,462
+So h, the space
+
+21
+00:01:57,462 --> 00:02:03,726
+between two consecutive nodes is constant;
+
+22
+00:02:03,726 --> 00:02:08,713
+it is 1 over N + 1.
+
+23
+00:02:08,713 --> 00:02:15,161
+I set x_i = i times h, for i from 0 to N + 1. 
+
+24
+00:02:15,161 --> 00:02:19,502
+Here I have a node x_i, to its left the
+node x_i-1 and to its right the node x_i+1.
+
+25
+00:02:19,502 --> 00:02:25,782
+And still like before,
+the goal is to calculate u_i,
+
+26
+00:02:25,782 --> 00:02:31,632
+an approximation of u
+at point x_i.
+
+27
+00:02:31,632 --> 00:02:37,607
+la solution du problème au point <i>xi</i>.
+
+28
+00:02:37,607 --> 00:02:43,737
+So what do we do?
+
+29
+00:02:43,737 --> 00:02:50,175
+Like the linear example,
+
+30
+00:02:50,175 --> 00:02:54,470
+we write the differential
+equation at node x_i.
+
+31
+00:02:54,470 --> 00:02:59,004
+So I have - u''(x_i) + x_i * (u(x_i)^3),
+
+32
+00:02:59,004 --> 00:03:04,102
+where x_i is i times h,
+
+33
+00:03:04,102 --> 00:03:08,893
+all this equal to f(x_i) which is known.
+I can write these equations
+
+34
+00:03:08,893 --> 00:03:13,571
+for all i from 1 to N. 
+
+35
+00:03:13,571 --> 00:03:18,105
+Now I can approach the second derivative
+using a central finite difference formula,
+
+36
+00:03:18,105 --> 00:03:22,846
+<i>FDF</i>, centrée, pour l'approximation
+de la dérivée seconde,
+
+37
+00:03:22,846 --> 00:03:28,857
+the same formula as before.
+
+38
+00:03:28,857 --> 00:03:34,502
+Hence I have 2u(x_i),
+to the left minus u(x_i - h),
+
+39
+00:03:34,502 --> 00:03:40,727
+the same as u(x_i-1),
+
+40
+00:03:40,727 --> 00:03:46,497
+and to the right u(x_i+1), divided by h^2. 
+
+41
+00:03:46,497 --> 00:03:52,707
+comme tout à l'heure.
+
+42
+00:03:52,707 --> 00:03:58,578
+There is an extrra term
+
+43
+00:03:58,578 --> 00:04:03,966
+which is x_i times u(x_i)^3,
+
+44
+00:04:03,966 --> 00:04:09,895
+this must be equal to f(x_i).
+
+45
+00:04:09,895 --> 00:04:15,677
+And of course, I have approximated
+the second derivative
+
+46
+00:04:15,677 --> 00:04:21,545
+using a finite difference formula,
+
+47
+00:04:21,545 --> 00:04:27,513
+so we have a remainder term O(h^2),
+
+48
+00:04:27,513 --> 00:04:32,012
+this error term depends
+on the fourth derivative of u.
+
+49
+00:04:32,012 --> 00:04:35,572
+Now I can write a scheme, as before,
+
+50
+00:04:35,572 --> 00:04:40,576
+I replace u(x_i) by its approximation u_i,
+
+51
+00:04:40,576 --> 00:04:46,143
+which I can compute using a computer. 
+
+52
+00:04:46,143 --> 00:04:51,231
+So the scheme is the following.
+
+53
+00:04:51,231 --> 00:04:57,352
+Scheme:
+
+54
+00:04:57,352 --> 00:05:02,767
+something
+which can be implemented
+
+55
+00:05:02,767 --> 00:05:10,302
+on a computer.
+
+56
+00:05:10,302 --> 00:05:19,555
+I have 2 u_i, minus u_i-1 to the left
+
+57
+00:05:19,555 --> 00:05:27,894
+and u_i+1 to the right, all divided by h squared.
+
+58
+00:05:27,894 --> 00:05:36,540
+This term is the same as the linear example
+
+59
+00:05:36,540 --> 00:05:45,264
+since it corresponds to the second derivative. 
+
+60
+00:05:45,264 --> 00:05:53,062
+There is another term which is
+
+61
+00:05:53,062 --> 00:06:00,782
+x_i times u_i^3, which corresponds to x * u(x)^3,
+
+62
+00:06:00,782 --> 00:06:05,033
+with x_i equal to i times h.
+
+63
+00:06:05,033 --> 00:06:12,225
+These two terms are equal to f(x_i), 
+
+64
+00:06:12,225 --> 00:06:18,065
+and I insist that f(x_i) is known. 
+
+65
+00:06:18,065 --> 00:06:27,434
+Like the previous case I drop the term in O(h^2).
+
+66
+00:06:27,434 --> 00:06:33,443
+So this must be satisfied
+for all i from 1 to N,
+
+67
+00:06:33,443 --> 00:06:40,929
+with the same convention
+
+68
+00:06:40,929 --> 00:06:51,344
+where for i = 1 the term
+u_0 which is involved
+
+69
+00:06:51,344 --> 00:07:00,285
+is given by the
+boundary conditions: u_0 = 0.
+
+70
+00:07:00,285 --> 00:07:10,685
+The same for i = N,
+
+71
+00:07:10,685 --> 00:07:19,646
+I have u_N+1 also equal to 0, 
+
+72
+00:07:19,646 --> 00:07:26,654
+u_N+1 = 0 from the other boundary condition.
+
+73
+00:07:26,654 --> 00:07:32,922
+Here we now have scheme
+which can be implemented. 
+
+74
+00:07:32,922 --> 00:07:40,062
+Solving the linear boundary value
+problem led
+
+75
+00:07:40,062 --> 00:07:46,809
+to solving a linear system,
+
+76
+00:07:46,809 --> 00:07:53,136
+and now a nonlinear system must be solved.
+
+77
+00:07:53,136 --> 00:07:58,261
+I started from a nonlinear
+differential equation
+
+78
+00:07:58,261 --> 00:08:02,920
+and I have a nonlinear system to solve,
+which I will re-write in a more compact form,
+
+79
+00:08:02,920 --> 00:08:08,466
+the vector F(u) = 0.
+
+80
+00:08:08,466 --> 00:08:10,829
+Here u is the vector of unknowns,

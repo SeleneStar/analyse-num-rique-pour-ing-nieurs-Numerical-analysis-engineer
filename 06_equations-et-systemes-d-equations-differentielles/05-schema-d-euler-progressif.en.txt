@@ -1,0 +1,26 @@
+We now present Euler schemes to solve numerically 
+a differential equation. We start with the forward
+Euler scheme. Here is t and there is the solution u(t) of the differential equation, here is u(0) at time 0. The idea is to select
+discrete time values t0, t1, t2, t3 until tn, here you have t4. all these points are distant
+by h, which is the time step, thus tn=h*n, 
+n=0,1,2, etc... The goal is to compute
+approximations u_n of u at these discrete times tn. Here is u at time t4. Here are the approximations starting from u0, here is 
+the approximation u1, of u at the time t1, u2 of u at the time t2, u3 of u at the time t3, and u4, the approximation 
+of u at the time t4. So from u0, chosen as the initial value, we will compute an
+approximation u1. then, from u1 we will 
+compute u2, the approximation of u at the time t2, 
+and so on. So, from u_n we will compute u_(n+1) the approximation of u at the time t(n+1). The question is: 
+how to compute u_(n+1) from u_n? This is marching method in time, which corresponds to intuition,
+predict the future from the present. So, how to go from u_n to u_(n+1)? We shall use Euler's forward scheme. Again, I know u_n, I want to compute u_(n+1), the differential equation 
+is u'(t)=f(u(t),t), I am now writing the term corresponding to u', (u_(n+1)-u_n)/h, which must be equal to f(u_n, t_n). How is this scheme obtained? comment obtient-on 
+ce schéma d'Euler ? Well, write the differential 
+equation at time tn. We have u'(t_n)=f(u(t_n),t_n). The differential equation is satisfied
+for all nonnegative t, I simply write it at time tn. Then, we use a finite difference formula, the forward difference method, 
+to approximate u'(tn), Donc, on utilise une formule 
+de différence finie progressive pour approcher <i>u</i> point au temps <i>tn</i>. We did this in chapter 2, 
+we've introduced finite difference formulas to 
+approach derivatives of order 1 or order 2. de différence finie progressive. We will approach u'(tn) by u(t(n+1)) minus u(tn), divided by h. Voilà une formule 
+de différence finie progressive pour approcher <i>u</i> ' au temps <i>tn</i>. Donc, ceci doit être égal à <i>f(u)</i>
+au temps <i>tn, tn</i>, mais ici, j'avais 
+une équation différentielle <i>u</i> point au temps <i>tn</i> = <i>f(u) tn, tn</i>. I replaced u' at the time tn 
+by a forward finite difference formula

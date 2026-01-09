@@ -1,0 +1,297 @@
+1
+00:00:00,012 --> 00:00:07,591
+The choice of the quadrature 
+nodes and weights
+
+2
+00:00:07,720 --> 00:00:15,968
+is guided by the following theorem,
+
+3
+00:00:15,968 --> 00:00:23,022
+theorem 3.1 of the book.
+
+4
+00:00:23,142 --> 00:00:30,024
+I recall the data:
+
+5
+00:00:30,147 --> 00:00:38,956
+we have a quadrature rule
+
+6
+00:00:38,956 --> 00:00:47,341
+that is M a positive integer,
+for example 1,2,3,4 or 5,
+
+7
+00:00:47,341 --> 00:00:54,517
+quadrature nodes named t_1,
+t_2 up to t_M,
+
+8
+00:00:54,517 --> 00:01:00,266
+quadrature weights called omega_1,
+omega_2 up to omega_M,
+
+9
+00:01:00,485 --> 00:01:07,371
+so I have quadrature rule
+J(g) which is the sum
+
+10
+00:01:07,371 --> 00:01:13,962
+over j from 1 to M
+
+11
+00:01:13,962 --> 00:01:19,929
+of the weights omega_j times g( t_j).
+
+12
+00:01:19,929 --> 00:01:26,232
+This formula is here to
+numerically approximate
+
+13
+00:01:26,232 --> 00:01:32,195
+the integral between 
+-1 and 1 of a function g( t ) dt,
+
+14
+00:01:32,195 --> 00:01:38,949
+for g( t ) a continuous function
+defined on the interval [-1,1].
+
+15
+00:01:38,949 --> 00:01:45,645
+Next, once I have specified this
+quadrature formula,
+
+16
+00:01:45,645 --> 00:01:53,930
+this comes down to using a formula
+to approximate numerically
+
+17
+00:01:53,930 --> 00:02:02,025
+the integral between a and b of f(x) dx.
+
+18
+00:02:02,025 --> 00:02:10,990
+I denoted
+this formula L_h (f),
+
+19
+00:02:10,990 --> 00:02:19,360
+and by using these
+nodes and weights
+
+20
+00:02:19,360 --> 00:02:29,116
+I obtain a quadrature rule
+which can be written this way:
+
+21
+00:02:29,116 --> 00:02:36,973
+h over 2 times the sum over
+all the sub-intervals [x_i, x_1+1]
+
+22
+00:02:36,973 --> 00:02:44,070
+which comes down to 
+the sum for i from 0 to N-1
+
+23
+00:02:44,070 --> 00:02:50,574
+then you have the sum
+for j from 1 to M
+
+24
+00:02:50,574 --> 00:02:56,585
+of the quadrature nodes times
+their weights,
+
+25
+00:02:56,585 --> 00:03:02,193
+the weights omega_j,
+
+26
+00:03:02,193 --> 00:03:10,036
+and the function f
+must be evaluated 
+
+27
+00:03:10,036 --> 00:03:17,056
+in the points (x_i + h (t_j + 1) / 2.
+
+28
+00:03:17,056 --> 00:03:22,190
+That is the numerical approximation
+
+29
+00:03:22,190 --> 00:03:26,790
+of the integral between
+a and b of f(x) dx.
+
+30
+00:03:26,878 --> 00:03:31,606
+This is the problem statement.
+
+31
+00:03:31,691 --> 00:03:37,830
+The assumptions
+are the following.
+
+32
+00:03:37,933 --> 00:03:44,011
+Assumptions.
+
+33
+00:03:44,116 --> 00:03:50,006
+There are two for this theorem.
+
+34
+00:03:50,110 --> 00:03:57,264
+The first is the exactness of
+
+35
+00:03:57,398 --> 00:04:05,211
+the quadrature formula, written J(g),
+that is the sum of omega_j times g( t_j )
+
+36
+00:04:05,339 --> 00:04:13,197
+for polynomials
+
+37
+00:04:13,325 --> 00:04:20,813
+of degree r.
+
+38
+00:04:21,051 --> 00:04:27,919
+de degré <i>r</i>,
+
+39
+00:04:28,030 --> 00:04:33,337
+Here r is any positive integer,
+
+40
+00:04:33,435 --> 00:04:38,642
+This means that for any 
+
+41
+00:04:38,734 --> 00:04:43,786
+polynomial of degree r,
+
+42
+00:04:43,881 --> 00:04:50,696
+remember that I denoted, in chapter 1,
+P_r 
+
+43
+00:04:50,821 --> 00:04:59,018
+the vector space of polynomials
+of degree smaller or equal to r,
+
+44
+00:04:59,148 --> 00:05:06,274
+let p be a polynomial of degree
+smaller or equal to r,
+
+45
+00:05:06,402 --> 00:05:11,953
+I can calculate the integral
+on the interval [-1,1] of p(t) dt,
+
+46
+00:05:12,052 --> 00:05:17,640
+I can compare it with J(p)
+which by definition is
+
+47
+00:05:17,737 --> 00:05:23,744
+the sum over j from 1 to M of the
+weights omega_j times p( t_j ),
+
+48
+00:05:23,847 --> 00:05:29,524
+and I assume these
+two quantities,
+
+49
+00:05:29,637 --> 00:05:36,249
+the integral and the approximation
+of the integral are equal.
+
+50
+00:05:36,452 --> 00:05:43,381
+Thus, I assume that the quadrature
+rule is exact
+
+51
+00:05:43,495 --> 00:05:52,891
+for all polynomials of degree
+small or equal to r.
+
+52
+00:05:53,049 --> 00:06:02,257
+Next, the assumption is on the
+function f. I recall that my goal
+
+53
+00:06:02,553 --> 00:06:09,183
+is to numerically approximate
+the integral between a and b of f(x) dx.
+
+54
+00:06:09,298 --> 00:06:15,808
+The assumption on f is
+that it is (r + 1) times continuously differentiable,
+
+55
+00:06:15,918 --> 00:06:22,018
+where r is the polynomial degree here.
+
+56
+00:06:22,233 --> 00:06:28,782
+So f is (r + 1) times differentiable
+on the interval [a,b].
+
+57
+00:06:29,017 --> 00:06:36,487
+The conclusion is the following.
+
+58
+00:06:36,612 --> 00:06:42,917
+Conclusion.
+
+59
+00:06:43,022 --> 00:06:48,509
+For each function f (r + 1)
+times continuously differentiable
+
+60
+00:06:48,597 --> 00:06:53,683
+on the interval [a,b],
+
+61
+00:06:53,772 --> 00:06:59,254
+there exists a positive constant C
+such that for all h,
+
+62
+00:06:59,347 --> 00:07:05,518
+h being the parameter tending to 0,
+
+63
+00:07:05,634 --> 00:07:12,728
+that is the distance between
+two consecutive points x_i and x_i+1
+
+64
+00:07:12,845 --> 00:07:20,060
+which is assumed to be constant,
+
+65
+00:07:20,181 --> 00:07:24,926
+so for all h positive,
